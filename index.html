@@ -946,7 +946,7 @@ function CanvasPanel(props) {
     e("textarea", { className: "bo-noscroll", value: doc, onChange: function (ev) { setDoc(ev.target.value.slice(0, LIMIT)); }, placeholder: "Your document appears here. You can also type and edit it yourself.", style: { flex: 1, border: 0, outline: "none", resize: "none", background: "transparent", color: "var(--text)", fontSize: 16, lineHeight: 1.55, padding: "14px 16px", fontFamily: "inherit" } }),
     err && e("div", { style: { color: "#FF1744", fontSize: 13, padding: "0 16px 6px" } }, err),
     e("div", { style: { display: "flex", gap: 8, alignItems: "center", padding: "8px 12px calc(10px + env(safe-area-inset-bottom))", borderTop: "1px solid var(--border)" } },
-      e("input", { value: prompt, onChange: function (ev) { setPrompt(ev.target.value); }, onKeyDown: function (ev) { if (ev.key === "Enter") run(); }, placeholder: hasDoc ? "Ask for a change (shorter, formal, add a title...)" : "What should I write?", style: { flex: 1, minWidth: 0, background: "var(--input-bg)", border: "1px solid var(--border)", borderRadius: 20, padding: "10px 14px", fontSize: 15, color: "var(--text)", outline: "none" } }),
+      e("input", { value: prompt, onChange: function (ev) { setPrompt(ev.target.value); }, onKeyDown: function (ev) { if (ev.key === "Enter") run(); }, placeholder: hasDoc ? "Ask for a change (shorter, formal, add a title...)" : "What should I write?", style: { flex: 1, minWidth: 0, background: "var(--input-bg)", border: "1px solid var(--border)", borderRadius: 12, padding: "10px 14px", fontSize: 15, color: "var(--text)", outline: "none" } }),
       e("button", { onClick: run, disabled: busy || !prompt.trim(), style: { border: 0, borderRadius: 20, padding: "10px 16px", fontWeight: 700, fontSize: 14, background: busy || !prompt.trim() ? "var(--input-bg)" : "#0D9FF3", color: busy || !prompt.trim() ? "var(--muted)" : "#fff", cursor: "pointer" } }, busy ? "Writing…" : hasDoc ? "Revise" : "Write")));
 }
 
@@ -1367,7 +1367,7 @@ function PostAiIcon(props) {
       React.createElement("footer",{style:{position:"absolute",bottom:0,left:0,right:0,zIndex:9,padding:"8px 14px calc(8px + env(safe-area-inset-bottom))",background:"transparent",borderTop:0}},
         React.createElement("div",{style:{position:"relative",display:"flex",flexDirection:"column",width:"50%",minWidth:250,maxWidth:520,boxSizing:"border-box",margin:"0 auto",padding:selectedPhoto?"104px 10px 8px 16px":"10px 10px 8px 16px",background:"var(--card-bg)",border:"1px solid var(--border)",borderRadius:26,boxShadow:"0 3px 16px rgba(0,0,0,.06)"}},
           selectedPhoto&&React.createElement("div",{style:{position:"absolute",top:14,left:18,width:84,height:84,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",borderRadius:14}},React.createElement("img",{src:selectedPhoto.url,alt:"Selected photo",style:{height:"100%",width:"100%",objectFit:"cover",borderRadius:16,display:"block"}}),React.createElement("button",{onClick:function(){setSelectedPhoto(null);},"aria-label":"Remove selected photo",title:"Remove photo",style:{position:"absolute",top:5,right:5,width:28,height:28,border:0,borderRadius:14,background:"var(--card-bg)",color:"var(--text)",fontSize:20,lineHeight:1,cursor:"pointer",padding:0,boxShadow:"0 1px 5px rgba(0,0,0,.2)"}},"×"),React.createElement("div",{style:{position:"absolute",left:114,top:16,right:10,display:"flex",gap:5,overflowX:"auto",paddingBottom:4}},["Enhance quality","Remove background","Change background"].map(function(action){return React.createElement("button",{key:action,onClick:function(){setInput(action);if(textareaRef.current)textareaRef.current.focus();},style:{border:0,borderRadius:14,background:"var(--input-bg)",color:"#0D9FF3",fontSize:11,fontWeight:700,padding:"7px 9px",whiteSpace:"nowrap",cursor:"pointer"}},action);}))),
-          voiceListening?React.createElement("div",{className:"voice-waveform","aria-label":"Recording voice"},voiceWave.map(function(level,index){return React.createElement("span",{key:index,style:{height:level+"px"}})})):voiceHasRecording?React.createElement("div",{className:"voice-recording-ready","aria-label":"Voice recording ready"},React.createElement("span",{className:"voice-ready-dot"}),React.createElement("span",{className:"voice-ready-wave"},[7,14,20,11,17,8].map(function(level,index){return React.createElement("span",{key:index,style:{height:level+"px"}})})),React.createElement("span",null,"Recording ready")):React.createElement("textarea",{ref:textareaRef,rows:1,value:input,placeholder:"Ask BluOm…",onChange:function(e){setInput(e.target.value);},onKeyDown:function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText();}},style:{flex:1,width:"100%",border:0,borderBottom:0,outline:0,boxShadow:"none",appearance:"none",WebkitAppearance:"none",resize:"none",fontFamily:"inherit",fontSize:16,lineHeight:1.35,color:"var(--text)",background:"transparent",minHeight:30,maxHeight:120,padding:"2px 0",whiteSpace:"pre-wrap",overflowWrap:"anywhere",wordBreak:"break-word",overflowX:"hidden"}}),
+          voiceListening?React.createElement("div",{className:"voice-waveform","aria-label":"Recording voice"},voiceWave.map(function(level,index){return React.createElement("span",{key:index,style:{height:level+"px"}})})):voiceHasRecording?React.createElement("div",{className:"voice-recording-ready","aria-label":"Voice recording ready"},React.createElement("span",{className:"voice-ready-dot"}),React.createElement("span",{className:"voice-ready-wave"},[7,14,20,11,17,8].map(function(level,index){return React.createElement("span",{key:index,style:{height:level+"px"}})})),React.createElement("span",null,"Recording ready")):React.createElement("textarea",{ref:textareaRef,rows:1,value:input,placeholder:"Ask BluOm…",onChange:function(e){setInput(e.target.value);},onKeyDown:function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText();}},style:{flex:1,width:"100%",border:0,borderBottom:0,outline:0,boxShadow:"none",appearance:"none",WebkitAppearance:"none",resize:"none",fontFamily:"inherit",fontSize:16,lineHeight:1.35,color:"var(--text)",background: "var(--input-bg)",minHeight:30,maxHeight:120,padding: "2px 12px",whiteSpace:"pre-wrap",overflowWrap:"anywhere",wordBreak:"break-word",overflowX:"hidden"}}),
           React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginTop:2}},React.createElement("button",{onClick:function(){setAttachOpen(true);},"aria-label":"Attach",title:"Attach",style:{width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center",border:0,background:"transparent",color:"var(--muted)",cursor:"pointer",padding:0,marginLeft:-4}},React.createElement("svg",{width:22,height:22,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round","aria-hidden":"true"},React.createElement("path",{d:"M12 5v14M5 12h14"}))),React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6}},React.createElement("div",{style:{position:"relative",flexShrink:0}},React.createElement("button",{onClick:function(){setModelMenuOpen(function(open){return !open;});},"aria-label":"Choose AI model","aria-haspopup":"menu","aria-expanded":modelMenuOpen,style:{height:34,display:"flex",alignItems:"center",gap:5,border:0,borderRadius:999,background:modelMenuOpen?"var(--input-bg)":"transparent",color:"var(--muted)",fontSize:15,fontWeight:400,padding:"0 10px 0 14px",cursor:"pointer",fontFamily:"inherit",maxWidth:176}},React.createElement("span",{style:{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},selectedAiModel.label),React.createElement("svg",{width:16,height:16,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",style:{flexShrink:0,transform:modelMenuOpen?"rotate(180deg)":"none"},"aria-hidden":"true"},React.createElement("polyline",{points:"6 9 12 15 18 9"}))),modelMenuOpen&&React.createElement("div",{role:"menu",style:{position:"absolute",bottom:"calc(100% + 10px)",right:0,width:228,padding:"6px",border:"1px solid var(--border)",borderRadius:26,background:"var(--card-bg)",boxShadow:"0 10px 40px rgba(0,0,0,.14)",zIndex:40}},aiModelOptions.map(function(option){var sel=option.value===aiModel;return React.createElement("button",{key:option.value,role:"menuitemradio","aria-checked":sel,onClick:function(){setAiModel(option.value);setModelMenuOpen(false);},style:{width:"100%",border:0,borderRadius:12,background:"transparent",padding:"10px 12px",display:"flex",alignItems:"center",gap:10,textAlign:"left",cursor:"pointer",color:"var(--text)",fontFamily:"inherit"}},React.createElement("span",{style:{display:"flex",flexDirection:"column",gap:2,minWidth:0,flex:1}},React.createElement("span",{style:{fontSize:15,fontWeight:400,lineHeight:1.25,color:"var(--text)",display:"flex",alignItems:"center",gap:6,whiteSpace:"nowrap"}},option.label,option.isNew?React.createElement("span",{style:{fontSize:10,fontWeight:500,color:"var(--text)",background:"var(--input-bg)",borderRadius:10,padding:"2px 7px"}},"New"):null),React.createElement("span",{style:{fontSize:13,fontWeight:400,lineHeight:1.3,color:"var(--muted)",whiteSpace:"nowrap"}},option.description)),sel?React.createElement("svg",{width:18,height:18,viewBox:"0 0 24 24",fill:"none",stroke:"var(--text)",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",style:{flexShrink:0},"aria-hidden":"true"},React.createElement("path",{d:"M5 12.5l4.5 4.5L19 7"})):null);}))),loading?React.createElement("button",{onClick:function(){},disabled:true,"aria-label":"Sending",title:"Sending",style:{width:36,height:36,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",border:0,borderRadius:"50%",padding:0,background:"#0D9FF3",color:"#fff",cursor:"default"}},React.createElement("span",{style:{display:"block",width:12,height:12,borderRadius:3,background:"currentColor"}})):(!voiceListening&&(input.trim()||voiceHasRecording||selectedPhoto))?React.createElement("button",{onClick:function(){return selectedPhoto?sendPhoto(selectedPhoto.file,input):voiceHasRecording?sendVoiceRecording():sendText();},disabled:sendDisabled,"aria-label":"Send",title:"Send",style:{width:36,height:36,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",border:0,borderRadius:0,padding:0,background:"transparent",opacity:sendDisabled?0.5:1,cursor:sendDisabled?"default":"pointer",WebkitTapHighlightColor:"transparent"}},React.createElement(PbCommentSendIcon,{size:28})):React.createElement("button",{onClick:toggleVoice,"aria-label":voiceListening?"Stop voice recording":"Start voice recording",title:voiceListening?"Stop voice recording":"Start voice recording",style:{width:36,height:36,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",border:0,borderRadius:"50%",padding:0,background:voiceListening?"#D11A2A":"var(--text)",color:voiceListening?"#fff":"var(--bg)",cursor:"pointer"}},React.createElement(MessageActionIcon,{type:"mic",size:18}))))
         ),
         React.createElement("div",{style:{textAlign:"center",fontSize:11.5,color:"var(--muted)",marginTop:6,lineHeight:1.3}},"BluOm AI can make mistakes.")
@@ -2014,14 +2014,14 @@ function ShareSheet(props) {
         h("div", { style: { width: 44, height: 5, borderRadius: 3, background: "var(--border)", margin: "10px auto 6px" } }),
         h("div", { style: { height: 6 } })),
       h("div", { style: { flexShrink: 0, padding: "12px 16px 8px" } },
-        h("label", { style: { display: "flex", alignItems: "center", gap: 14, height: 48, padding: "0 16px", background: "var(--input-bg)", borderRadius: 0, boxSizing: "border-box", cursor: "text" } },
+        h("label", { style: { display: "flex", alignItems: "center", gap: 14, height: 48, padding: "0 16px", background: "var(--input-bg)", borderRadius: 12, boxSizing: "border-box", cursor: "text" } },
           h("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", stroke: "var(--muted)", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", style: { flexShrink: 0 }, shapeRendering: "geometricPrecision" }, h("circle", { cx: 11, cy: 11, r: 7.5 }), h("line", { x1: 16.5, y1: 16.5, x2: 21, y2: 21 })),
           h("input", { type: "text", value: query, onChange: function (e) { setQuery(e.target.value); }, onFocus: SHshare.bind(query).onFocus, onBlur: SHshare.bind(query).onBlur, onKeyDown: SHshare.bind(query).onKeyDown, placeholder: "Search", autoComplete: "off", autoCapitalize: "none", spellCheck: false, "aria-label": "Search people", style: { flex: 1, minWidth: 0, height: "100%", border: "none", outline: "none", background: "transparent", color: "var(--text)", fontSize: 17, fontFamily: "inherit", padding: 0 } }))),
       SHshare.render(query, function (w) { setQuery(w); }),
       h("div", { className: "pb-share-scroll", style: { flex: "1 1 auto", minHeight: 120, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", scrollbarWidth: "none" } }, peopleArea),
       notice && h("div", { role: "status", style: { flexShrink: 0, padding: "8px 18px", fontSize: 13, fontWeight: 600, color: notice.ok ? "#22C55E" : "#FF3B5C" } }, notice.t),
       selected.length > 0 && h("div", { style: { flexShrink: 0, display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderTop: border } },
-        h("input", { value: message, onChange: function (e) { setMessage(e.target.value); }, placeholder: "Write a message…", maxLength: 500, autoComplete: "off", "aria-label": "Message", style: { flex: 1, minWidth: 0, height: 42, border: 0, outline: "none", borderRadius: 999, background: "var(--input-bg)", color: "var(--text)", fontSize: 15, padding: "0 16px", fontFamily: "inherit" } }),
+        h("input", { value: message, onChange: function (e) { setMessage(e.target.value); }, placeholder: "Write a message…", maxLength: 500, autoComplete: "off", "aria-label": "Message", style: { flex: 1, minWidth: 0, height: 42, border: 0, outline: "none", borderRadius: 12, background: "var(--input-bg)", color: "var(--text)", fontSize: 15, padding: "0 16px", fontFamily: "inherit" } }),
         h("button", { type: "button", onClick: sendNow, disabled: sending, style: { height: 42, border: 0, borderRadius: 999, background: accent, color: "#fff", fontSize: 15, fontWeight: 700, padding: "0 20px", cursor: sending ? "default" : "pointer", opacity: sending ? 0.7 : 1, fontFamily: "inherit", whiteSpace: "nowrap" } }, sending ? "Sending…" : "Send")),
       h("div", { className: "pb-share-row", style: { flexShrink: 0, display: "flex", gap: 6, overflowX: "auto", padding: "12px 12px 14px", borderTop: border, scrollbarWidth: "none", WebkitOverflowScrolling: "touch" } }, row)));
 }
@@ -4212,7 +4212,7 @@ function CategoryPicker({value, onChange, inputStyle, profileLayout, categoryVis
           React.createElement("svg", {width:18, height:18, viewBox:"0 0 24 24", fill:"none", stroke:"var(--muted)", strokeWidth:2, strokeLinecap:"round", strokeLinejoin:"round", style:{position:"absolute", left:16, pointerEvents:"none"}},
             React.createElement("path", {d:"M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"})
           ),
-          React.createElement("input", {type:"text", placeholder:"Search categories", value:search, onChange:e => setSearch(e.target.value), ...SHcat.bind(search), style:{width:"100%", height:46, boxSizing:"border-box", padding:"0 14px 0 50px", border:0, borderRadius:13, outline:"none", background:"var(--input-bg)", color:"var(--text)", fontSize:17}})
+          React.createElement("input", {type:"text", placeholder:"Search categories", value:search, onChange:e => setSearch(e.target.value), ...SHcat.bind(search), style:{width:"100%", height:46, boxSizing:"border-box", padding:"0 14px 0 50px", border:0, borderRadius:12, outline:"none", background:"var(--input-bg)", color:"var(--text)", fontSize:17}})
         ),
         SHcat.render(search, w => setSearch(w)),
         options
@@ -4238,7 +4238,7 @@ function CategoryPicker({value, onChange, inputStyle, profileLayout, categoryVis
             React.createElement("svg", {width:18, height:18, viewBox:"0 0 24 24", fill:"none", stroke:"var(--text)", strokeWidth:2.1, strokeLinecap:"round", strokeLinejoin:"round", style:{position:"absolute", left:12, pointerEvents:"none"}},
               React.createElement("path", {d:"M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"})
             ),
-            React.createElement("input", {type:"text", placeholder:"Search categories...", value:search, onChange:e => setSearch(e.target.value), ...SHcat.bind(search), style:{width:"100%", padding:"11px 14px 11px 42px", borderRadius:14, border:"1px solid var(--border)", background:"var(--input-bg)", color:"var(--text)", fontSize:15, outline:"none", boxSizing:"border-box"}})
+            React.createElement("input", {type:"text", placeholder:"Search categories...", value:search, onChange:e => setSearch(e.target.value), ...SHcat.bind(search), style:{width:"100%", padding:"11px 14px 11px 42px", borderRadius:12, border:"1px solid var(--border)", background:"var(--input-bg)", color:"var(--text)", fontSize:15, outline:"none", boxSizing:"border-box"}})
           )
         ),
         SHcat.render(search, w => setSearch(w)),
@@ -4982,11 +4982,10 @@ function _fetchWithTimeout(url, opts, ms) {
 })()
 const inputStyle = {
   width: "100%",
-  background: "transparent",
-  border: "none",
-  borderBottom: "1px solid var(--border)",
-  borderRadius: 0,
-  padding: "10px 0",
+  background: "var(--input-bg)",
+  border: "1px solid var(--border)",
+  borderRadius: 12,
+  padding: "10px 12px",
   color: "var(--text)",
   fontSize: 15,
   outline: "none",
@@ -7089,7 +7088,7 @@ function SUUnderlineArea({ label, value, onChange, placeholder, maxLength, inval
     suh("div", { style: { fontSize: 13, lineHeight: 1.2, fontWeight: 600, color: tone || "var(--muted)", marginBottom: 2 } }, label),
     suh("textarea", { ref: ref, value: value, maxLength: maxLength, placeholder: placeholder, rows: 1, autoCapitalize: "sentences", "aria-label": label, "aria-invalid": invalid || undefined,
       onChange: onChange, onFocus: () => setFocus(true), onBlur: () => setFocus(false),
-      style: { display: "block", width: "100%", boxSizing: "border-box", minHeight: 0, resize: "none", overflow: "hidden", padding: "8px 0 6px", margin: 0, border: "none", borderBottom: "2px solid " + (tone || "var(--border)"), borderRadius: 0, outline: "none", background: "transparent", color: "var(--text)", fontSize: 17, lineHeight: 1.5, fontFamily: "inherit" } }));
+      style: { display: "block", width: "100%", boxSizing: "border-box", minHeight: 0, resize: "none", overflow: "hidden", padding: "8px 12px 6px", margin: 0, border: "1px solid var(--border)" + (tone || "var(--border)"), borderRadius: 12, outline: "none", background: "var(--input-bg)", color: "var(--text)", fontSize: 17, lineHeight: 1.5, fontFamily: "inherit" } }));
 }
 function SUCareerForm() {
   const empty = { name: "", email: "", phone: "", city: "", role: "Software Developer", type: "Full-time", exp: "Fresher", skills: "", linkedin: "", cv: "", msg: "", agree: false };
@@ -7175,7 +7174,7 @@ function SUCareerForm() {
     suh("div", { style: { fontSize: 13, lineHeight: 1.2, fontWeight: 500, color: (tried && err[k]) ? "#E53935" : "var(--muted)", marginBottom: 2 } }, label),
     suh("input", { type: type, value: f[k], placeholder: ph, onChange: e => set(k, e.target.value), maxLength: extra && extra.maxLength, autoComplete: extra && extra.autoComplete, inputMode: extra && extra.inputMode,
       autoCapitalize: (extra && extra.autoCapitalize) || ((k === "name" || k === "city") ? "words" : undefined), "aria-label": label, "aria-invalid": !!(tried && err[k]) || undefined,
-      style: { display: "block", width: "100%", boxSizing: "border-box", padding: "6px 0 10px", margin: 0, border: "none", borderBottom: "1px solid " + ((tried && err[k]) ? "#E53935" : "var(--border)"), borderRadius: 0, outline: "none", background: "transparent", color: "var(--text)", fontSize: 17, fontFamily: "inherit", WebkitAppearance: "none", appearance: "none" } }),
+      style: { display: "block", width: "100%", boxSizing: "border-box", padding: "6px 12px 10px", margin: 0, border: "1px solid var(--border)" + ((tried && err[k]) ? "#E53935" : "var(--border)"), borderRadius: 12, outline: "none", background: "var(--input-bg)", color: "var(--text)", fontSize: 17, fontFamily: "inherit", WebkitAppearance: "none", appearance: "none" } }),
     E(k));
   // dropdowns open as a POST sub page (like Gender in Edit profile) instead of the phone's own popup
   const select = (k, label, opts, title, heading, desc) => suh("div", { key: k, style: { marginBottom: 14 } },
@@ -8665,7 +8664,7 @@ html.adm-noscroll::-webkit-scrollbar,html.adm-noscroll body::-webkit-scrollbar,h
 @keyframes adm-sh{to{background-position:-200% 0}}
 .adm-root textarea,.adm-sheet textarea,textarea.adm-ta{overflow:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
 .adm-root textarea::-webkit-scrollbar,.adm-sheet textarea::-webkit-scrollbar,textarea.adm-ta::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
-.adm-inp{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);font:inherit;font-size:15px;outline:none}
+.adm-inp{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);font:inherit;font-size:15px;outline:none}
 .adm-inp:focus{border-color:var(--text)}
 textarea.adm-inp{resize:vertical;line-height:1.45}
 .adm-lbl{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin:0 0 6px 0;letter-spacing:.3px;text-transform:uppercase}
@@ -8712,8 +8711,8 @@ textarea.adm-inp{resize:vertical;line-height:1.45}
 .adm-btn.out{border-radius:32px}
 .adm-pill{background:var(--input-bg);border-radius:32px;min-height:42px;padding:0 18px}
 .adm-pill.on{background:var(--text);color:var(--bg)}
-.adm-inp{border-radius:32px;min-height:56px;padding:14px 20px;background:var(--input-bg);border:1px solid var(--border)}
-textarea.adm-inp{border-radius:22px}
+.adm-inp{border-radius:12px;min-height:56px;padding:14px 20px;background:var(--input-bg);border:1px solid var(--border)}
+textarea.adm-inp{border-radius:12px}
 .adm-sheet{border-radius:22px 22px 0 0;background:var(--bg)}
 .adm-opt{border-radius:22px;border:1px solid var(--border);background:var(--input-bg)}
 .adm-opt.on{border-color:#E5173F}
@@ -8848,14 +8847,14 @@ html[data-theme="dark"] .adm-req .adm-note.bad{color:#ff7a92!important;-webkit-t
 .adm-actc .adm-sub{line-height:18px;margin-top:4px}
 .adm-meta+.adm-name{line-height:26px!important}
 /* Admin inputs: Instagram-style underline field */
-.adm-inp,textarea.adm-inp{background:transparent!important;border:none!important;border-bottom:1px solid var(--border)!important;border-radius:0!important;padding:10px 0!important;min-height:44px}
+.adm-inp,textarea.adm-inp{background:var(--input-bg)!important;border:1px solid var(--border)!important;border-radius:12px!important;padding:10px 12px!important;min-height:44px}
 .adm-pill .adm-cnt{position:absolute;top:-9px;right:-7px;margin:0;min-width:20px;height:20px;padding:0 5px;font-size:11.5px;box-shadow:0 0 0 2px var(--bg);z-index:2}
 .adm-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:8px;border-radius:7px;background:#E5173F;color:#fff;-webkit-text-fill-color:#fff;font-size:12px;font-weight:900;letter-spacing:0;line-height:1}
 .adm-st,.adm-tagc,.adm-links a,.adm-links span,.adm-sec em,.adm-chip-admin,.adm-hub-n{border-radius:7px!important}
 .adm-st,.adm-tagc,.adm-chip-admin{text-transform:uppercase;letter-spacing:.3px}
 .adm-btn,.adm-btn.sm,.adm-btn.out,.adm-btn.ghost{border-radius:7px!important}
-.adm-inp,.adm-inp:focus{border-radius:7px!important}
-textarea.adm-inp{border-radius:7px!important}
+.adm-inp,.adm-inp:focus{border-radius:12px!important}
+textarea.adm-inp{border-radius:12px!important}
 .adm-opt{border-radius:7px!important}
 
 /* ===== ADMIN DARK MODE: every black design -> visible (white) ===== */
@@ -9324,7 +9323,7 @@ function AdmNoteArea({ value, onChange, placeholder, showToast }) {
     h("textarea", { className: "adm-ta", value: value || "", rows: 1, placeholder, spellCheck: false, autoCorrect: "off", autoCapitalize: "sentences", autoComplete: "off",
       ref: el => { if (el) { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; } },
       onChange: ev => { let v = ev.target.value; if (admWc(v) > ADM_MAX_WORDS) { v = v.trim().split(/\s+/).slice(0, ADM_MAX_WORDS).join(" "); if (showToast) showToast("Maximum " + ADM_MAX_WORDS + " words", COLORS.red); } onChange(v); },
-      style: { width: "100%", boxSizing: "border-box", display: "block", border: "none", borderBottom: "2px solid var(--border, #d0d4d9)", borderRadius: 0, background: "transparent", color: "var(--text)", font: "inherit", fontSize: 16, lineHeight: 1.5, padding: "6px 0 8px", margin: 0, resize: "none", outline: "none", minHeight: 40 } }),
+      style: { width: "100%", boxSizing: "border-box", display: "block", border: "1px solid var(--border)", borderRadius: 12, background: "var(--input-bg)", color: "var(--text)", font: "inherit", fontSize: 16, lineHeight: 1.5, padding: "6px 12px 8px", margin: 0, resize: "none", outline: "none", minHeight: 40 } }),
     h("div", { className: "adm-sub", style: { textAlign: "right", marginTop: 6 } }, words + " / " + ADM_MAX_WORDS + " words"));
 }
 function AdmReports({ token, showToast, onViewProfile, onChanged, admGet, refreshKey, can, pc }) {
@@ -9635,7 +9634,7 @@ function AdmSupport({ token, showToast, onChanged, admGet, refreshKey, pc, onVie
           h("textarea", { className: "adm-ta", value: drafts[t.id] || "", rows: 1, placeholder: "Write a reply to the user…", spellCheck: false, autoCorrect: "off", autoComplete: "off",
             ref: el => { if (el) { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; } },
             onChange: ev => { let v = ev.target.value; if (wc(v) > MAX_WORDS) { v = v.trim().split(/\s+/).slice(0, MAX_WORDS).join(" "); showToast("Maximum " + MAX_WORDS + " words", COLORS.red); } setDrafts(d => ({ ...d, [t.id]: v })); },
-            style: { width: "100%", boxSizing: "border-box", display: "block", border: "none", borderBottom: "2px solid var(--border, #d0d4d9)", borderRadius: 0, background: "transparent", color: "var(--text)", font: "inherit", fontSize: 16, lineHeight: 1.5, padding: "6px 0 8px", margin: 0, resize: "none", outline: "none", minHeight: 40 } }),
+            style: { width: "100%", boxSizing: "border-box", display: "block", border: "1px solid var(--border)", borderRadius: 12, background: "var(--input-bg)", color: "var(--text)", font: "inherit", fontSize: 16, lineHeight: 1.5, padding: "6px 12px 8px", margin: 0, resize: "none", outline: "none", minHeight: 40 } }),
           h("div", { className: "adm-sub", style: { textAlign: "right", marginTop: 6 } }, words + " / " + MAX_WORDS + " words"),
           h("div", { className: "adm-acts", style: { marginTop: 14 } },
             h("button", { className: "adm-btn pri" + (busy[t.id] === "answered" ? " busy" : ""), "aria-busy": busy[t.id] === "answered", disabled: !!busy[t.id], onClick: () => send(t, "answered") }, busy[t.id] === "answered" ? h(AdmSpin, { size: 24, inBtn: true }) : h(React.Fragment, null, h(AdmIcon, { n: "send", size: 18 }), "Send reply")),
@@ -9730,7 +9729,7 @@ function AdmBadges({ token, user, showToast, onViewProfile, onChanged, admGet, r
         h("div", null,
           h("label", { style: FL }, "Category"),
           h(CategoryPicker, { value: category, onChange: v => setCategory(v || "Public Figure"), profileLayout: true, portal: true, hideVisibility: true, chevronRight: true, pickerTitle: "Select verified category", pickerSubtitle: "This category is shown with the blue tick. You can change it at any time.", inputStyle: { width: "100%", boxSizing: "border-box", minHeight: 0, padding: "4px 0 11px", border: "none", borderBottom: "1px solid var(--border)", borderRadius: 0, background: "transparent", color: "var(--text)", fontSize: 17, margin: 0 } }))),
-      h("button", { type: "button", disabled: !canGrant, onClick: grant, style: { width: "100%", minHeight: 52, marginTop: 30, borderRadius: 7, background: "var(--text)", color: "var(--bg)", fontFamily: "inherit", fontWeight: 800, fontSize: 16, letterSpacing: ".25px", border: "none", cursor: canGrant ? "pointer" : "default", opacity: (canGrant || granting) ? 1 : .55, display: "flex", alignItems: "center", justifyContent: "center", gap: 10 } },
+      h("button", { type: "button", disabled: !canGrant, onClick: grant, style: { width: "100%", minHeight: 52, marginTop: 30, borderRadius: 12, background: "var(--text)", color: "var(--bg)", fontFamily: "inherit", fontWeight: 800, fontSize: 16, letterSpacing: ".25px", border: "none", cursor: canGrant ? "pointer" : "default", opacity: (canGrant || granting) ? 1 : .55, display: "flex", alignItems: "center", justifyContent: "center", gap: 10 } },
         granting ? h(AdmSpin, { size: 24, inBtn: true }) : h(React.Fragment, null, h(AdmIcon, { n: "badge", size: 21 }), "Grant blue tick"))),
     h("div", { style: { display: "flex", alignItems: "baseline", gap: 10, margin: "40px 0 8px" } },
       h("span", { style: { fontSize: 17, fontWeight: 800 } }, "Verified accounts"),
@@ -9751,7 +9750,7 @@ function AdmBadges({ token, user, showToast, onViewProfile, onChanged, admGet, r
           h("span", { style: { flex: 1, fontSize: 21, fontWeight: 600, color: "var(--text)" } }, "Account list")),
         h("div", { style: { position: "relative", display: "flex", alignItems: "center", margin: "6px 16px 0" } },
           h("span", { style: { position: "absolute", left: 18, display: "flex", color: "var(--muted)", pointerEvents: "none" } }, h(AdmIcon, { n: "search", size: 24 })),
-          h("input", Object.assign({ autoFocus: true, value: q, onChange: e => setQ(e.target.value), placeholder: "Search", autoComplete: "off", autoCorrect: "off", spellCheck: false, autoCapitalize: "none", enterKeyHint: "search", style: { width: "100%", height: 50, boxSizing: "border-box", padding: "0 40px 0 56px", border: "none", borderRadius: 0, outline: "none", background: "var(--input-bg)", color: "var(--text)", fontSize: 18, font: "inherit" } }, SHadm.bind(q))),
+          h("input", Object.assign({ autoFocus: true, value: q, onChange: e => setQ(e.target.value), placeholder: "Search", autoComplete: "off", autoCorrect: "off", spellCheck: false, autoCapitalize: "none", enterKeyHint: "search", style: { width: "100%", height: 50, boxSizing: "border-box", padding: "0 40px 0 56px", border: "none", borderRadius: 12, outline: "none", background: "var(--input-bg)", color: "var(--text)", fontSize: 18, font: "inherit" } }, SHadm.bind(q))),
           q ? h("button", { type: "button", "aria-label": "Clear", onClick: () => setQ(""), style: { position: "absolute", right: 6, width: 34, height: 34, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", color: "var(--muted)", cursor: "pointer", padding: 0 } }, h(AdmIcon, { n: "x", size: 18 })) : null)),
       h("div", { className: "adm-find-scroll", style: { flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "0 0 calc(24px + env(safe-area-inset-bottom, 0px))", scrollbarWidth: "none" } },
         h("style", null, ".adm-find-scroll::-webkit-scrollbar{display:none}"),
@@ -11083,7 +11082,7 @@ function AdmFindUserPage({ SH, q, setQ, searching, results, onPick, onClose }) {
         h("span", { style: { flex: 1, fontSize: 21, fontWeight: 600, color: "var(--text)" } }, "Account list")),
       h("div", { style: { position: "relative", display: "flex", alignItems: "center", margin: "6px 16px 0" } },
         h("span", { style: { position: "absolute", left: 18, display: "flex", color: "var(--muted)", pointerEvents: "none" } }, h(AdmIcon, { n: "search", size: 24 })),
-        h("input", Object.assign({ autoFocus: true, value: q, onChange: e => setQ(e.target.value), placeholder: "Search", autoComplete: "off", autoCorrect: "off", spellCheck: false, autoCapitalize: "none", enterKeyHint: "search", style: { width: "100%", height: 50, boxSizing: "border-box", padding: "0 40px 0 56px", border: "none", borderRadius: 0, outline: "none", background: "var(--input-bg)", color: "var(--text)", fontSize: 18, font: "inherit" } }, SH.bind(q))),
+        h("input", Object.assign({ autoFocus: true, value: q, onChange: e => setQ(e.target.value), placeholder: "Search", autoComplete: "off", autoCorrect: "off", spellCheck: false, autoCapitalize: "none", enterKeyHint: "search", style: { width: "100%", height: 50, boxSizing: "border-box", padding: "0 40px 0 56px", border: "none", borderRadius: 12, outline: "none", background: "var(--input-bg)", color: "var(--text)", fontSize: 18, font: "inherit" } }, SH.bind(q))),
         q ? h("button", { type: "button", "aria-label": "Clear", onClick: () => setQ(""), style: { position: "absolute", right: 6, width: 34, height: 34, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", color: "var(--muted)", cursor: "pointer", padding: 0 } }, h(AdmIcon, { n: "x", size: 18 })) : null)),
     h("div", { className: "adm-find-scroll", style: { flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "0 0 calc(24px + env(safe-area-inset-bottom, 0px))", scrollbarWidth: "none" } },
       h("style", null, ".adm-find-scroll::-webkit-scrollbar{display:none}"),
@@ -12076,7 +12075,7 @@ function JoinWorldModal({open, onClose, token, user, showToast}) {
     
               ),
               e("div", {style:{padding:"12px 16px 8px",flexShrink:0}},
-                e("label", {style:{display:"flex",alignItems:"center",gap:14,height:48,padding:"0 16px",background:"var(--input-bg)",borderRadius:0,boxSizing:"border-box",cursor:"text"}},
+                e("label", {style:{display:"flex",alignItems:"center",gap:14,height:48,padding:"0 16px",background:"var(--input-bg)",borderRadius:12,boxSizing:"border-box",cursor:"text"}},
                   e("svg", {width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"var(--muted)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round",style:{flexShrink:0},shapeRendering:"geometricPrecision"},
                     e("circle", {cx:11,cy:11,r:7.5}), e("line", {x1:16.5,y1:16.5,x2:21,y2:21})),
                   e("input", {type:"text",value:countrySearch,onChange:ev=>setCountrySearch(ev.target.value),...SHjw.bind(countrySearch),placeholder:"Search",autoComplete:"off",autoCapitalize:"none",spellCheck:false,"aria-label":"Search countries",
@@ -12344,7 +12343,7 @@ function SavedDraftsScreen({user,onBack,onEditPost,onEditReel,showToast}) {
                   isDraftPinned(d) && React.createElement("div", {style: {position: "absolute", top: 8, right: 8, width: 32, height: 32, borderRadius: "50%", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2}}, draftMenuIcon("pin", "#fff", "#fff"))
                 ),
                 React.createElement("div", {style: {flex: 1, minWidth: 0}},
-                  renamingDraftId === d.id ? React.createElement("form", {onSubmit: function(event) { event.preventDefault(); commitDraftRename(d); }, style: {display: "flex", alignItems: "center", gap: 6}}, React.createElement("input", {autoFocus: true, value: renameValue, onChange: function(event) { setRenameValue(event.target.value); }, style: {minWidth: 0, flex: 1, height: 30, border: "1px solid var(--border)", borderRadius: 7, padding: "0 8px", color: "var(--text)", background: "var(--input-bg)", fontSize: 15, fontWeight: 700}}), React.createElement("button", {type: "submit", "aria-label": "Save name", style: {border: 0, background: "#0D9FF3", color: "#fff", borderRadius: 6, width: 28, height: 28, cursor: "pointer", fontWeight: 800}}, "✓"), React.createElement("button", {type: "button", "aria-label": "Cancel rename", onClick: cancelDraftRename, style: {border: 0, background: "var(--input-bg)", color: "var(--text)", borderRadius: 6, width: 28, height: 28, cursor: "pointer", fontWeight: 800}}, "×")) : React.createElement("div", {style: {display: "flex", alignItems: "center", gap: 6, minWidth: 0}}, React.createElement("b", {style: {display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap"}}, savedDraftTitle(d))),
+                  renamingDraftId === d.id ? React.createElement("form", {onSubmit: function(event) { event.preventDefault(); commitDraftRename(d); }, style: {display: "flex", alignItems: "center", gap: 6}}, React.createElement("input", {autoFocus: true, value: renameValue, onChange: function(event) { setRenameValue(event.target.value); }, style: {minWidth: 0, flex: 1, height: 30, border: "1px solid var(--border)", borderRadius: 12, padding: "0 8px", color: "var(--text)", background: "var(--input-bg)", fontSize: 15, fontWeight: 700}}), React.createElement("button", {type: "submit", "aria-label": "Save name", style: {border: 0, background: "#0D9FF3", color: "#fff", borderRadius: 6, width: 28, height: 28, cursor: "pointer", fontWeight: 800}}, "✓"), React.createElement("button", {type: "button", "aria-label": "Cancel rename", onClick: cancelDraftRename, style: {border: 0, background: "var(--input-bg)", color: "var(--text)", borderRadius: 6, width: 28, height: 28, cursor: "pointer", fontWeight: 800}}, "×")) : React.createElement("div", {style: {display: "flex", alignItems: "center", gap: 6, minWidth: 0}}, React.createElement("b", {style: {display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap"}}, savedDraftTitle(d))),
                   React.createElement("small", {style: {display: "block", color: "var(--muted)", marginTop: 6}}, savedDraftDate(d.savedAt)),
                   React.createElement("small", {style: {color: "var(--muted)"}}, (d.kind === "reel" ? "Reel" : "Post") + " · #" + String(draftIndex + 1)),
                   (!photo && (media || d.video_blob || d.media)) && React.createElement("small", {style: {display: "block", color: "var(--muted)", marginTop: 4, fontVariantNumeric: "tabular-nums"}}, [draftVideoDuration(d), draftVideoSize(d)].filter(Boolean).join("  | "))
@@ -13705,7 +13704,7 @@ function SavedLibraryScreen({ token, user, showToast, onClose, onOpenItem, onOpe
         h("strong", { style: { textAlign: "center", fontSize: 19, fontWeight: 800 } }, wizardStep === "name" ? "New collection" : wizardStep === "add" ? "Add saved items" : "Choose items"),
         h("button", { type: "button", disabled: working || (wizardStep === "name" && !String(collectionName).trim()) || (wizardStep === "add" && !selectedItems.length), onClick: () => wizardStep === "name" ? setWizardStep("choose") : wizardStep === "add" ? addPickedToCollection() : createCollection(), style: { border: 0, background: "none", color: "var(--text)", fontSize: 17, fontWeight: 800, padding: "10px 0", textAlign: "right", cursor: "pointer", opacity: working ? .55 : 1 } }, wizardStep === "name" ? "Next" : wizardStep === "add" ? "Add" : "Create")
       ),
-      wizardStep === "name" ? h("div", { style: { padding: "22px 16px 30px" } }, h("input", { id: "saved-collection-name", "aria-label": "Collection name", value: collectionName, maxLength: 80, autoFocus: true, onChange: event => setCollectionName(event.target.value), onKeyDown: event => { if (event.key === "Enter" && String(collectionName).trim()) setWizardStep("choose"); }, placeholder: "Collection name", style: { width: "100%", boxSizing: "border-box", border: "1.5px solid var(--text)", borderRadius: 14, padding: "17px 16px", background: "var(--bg)", color: "var(--text)", font: "inherit", fontSize: 17, outline: "none" } })) : h(React.Fragment, null,
+      wizardStep === "name" ? h("div", { style: { padding: "22px 16px 30px" } }, h("input", { id: "saved-collection-name", "aria-label": "Collection name", value: collectionName, maxLength: 80, autoFocus: true, onChange: event => setCollectionName(event.target.value), onKeyDown: event => { if (event.key === "Enter" && String(collectionName).trim()) setWizardStep("choose"); }, placeholder: "Collection name", style: { width: "100%", boxSizing: "border-box", border: "1.5px solid var(--text)", borderRadius: 12, padding: "17px 16px", background: "var(--bg)", color: "var(--text)", font: "inherit", fontSize: 17, outline: "none" } })) : h(React.Fragment, null,
         h("div", { style: { padding: "8px 16px 2px", minHeight: 30, display: "flex", justifyContent: "flex-end", alignItems: "center" } }, h("span", { style: { fontSize: 13, color: "var(--muted)", whiteSpace: "nowrap" } }, selectedItems.length + " selected")),
         h("div", { style: { flex: 1, overflowY: "auto", padding: "8px 14px 20px" } }, pickerItems.length ? h("div", { style: { display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 7 } }, pickerItems.map(pickerTile)) : emptyState("Nothing to choose yet", "Save a post, reel or article first; then add it here."),
           hasMore ? h("button", { type: "button", onClick: loadMore, disabled: moreLoading, style: { width: "100%", marginTop: 14, padding: 11, border: "1px solid var(--border)", borderRadius: 12, background: "var(--bg)", color: "var(--text)", fontWeight: 700, cursor: "pointer" } }, moreLoading ? "Loading…" : "Load more saved items") : null)
@@ -16474,7 +16473,7 @@ function StoryMentionSheet(props) {
     })),
     e("div", { style: { padding: "6px 16px 4px", fontSize: 15, lineHeight: "21px", fontWeight: 500, color: "var(--muted)", flexShrink: 0 } }, "Choose friends to mention in your story."),
     e("div", { style: { padding: "12px 16px 8px", flexShrink: 0 } },
-      e("label", { style: { display: "flex", alignItems: "center", gap: 14, height: 48, padding: "0 16px", background: "var(--input-bg)", borderRadius: 0, boxSizing: "border-box", cursor: "text" } },
+      e("label", { style: { display: "flex", alignItems: "center", gap: 14, height: 48, padding: "0 16px", background: "var(--input-bg)", borderRadius: 12, boxSizing: "border-box", cursor: "text" } },
         e("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", stroke: "var(--muted)", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", style: { flexShrink: 0 }, shapeRendering: "geometricPrecision" },
           e("circle", { cx: 11, cy: 11, r: 7.5 }), e("line", { x1: 16.5, y1: 16.5, x2: 21, y2: 21 })),
         e("input", { type: "text", value: q, onChange: function (ev) { setQ(ev.target.value); }, placeholder: "Who do you want to mention?", autoComplete: "off", autoCapitalize: "none", spellCheck: false, "aria-label": "Search people", style: { flex: 1, minWidth: 0, height: "100%", border: "none", outline: "none", background: "transparent", color: "var(--text)", fontSize: 17, fontFamily: "inherit", padding: 0 } }),
@@ -16877,7 +16876,7 @@ function StoryCreator(props) {
       }),
       items.length < STORY_MAX_PHOTOS + STORY_MAX_VIDEOS ? h("button", { onClick: function () { inRef.current && inRef.current.click(); }, disabled: busy, "aria-label": "Add more", style: { flex: "0 0 54px", width: 54, height: 54, borderRadius: 10, border: "2px dashed rgba(255,255,255,.5)", background: "rgba(255,255,255,.08)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: 0 } }, _storyIcon("plus", 22, "#fff")) : null) : null,
     isText ? null
-      : h("textarea", { ref: capRef, className: "no-scrollbar", value: caption, rows: 1, onChange: function (e) { setCaption(e.target.value.replace(/\r\n?/g, "\n").slice(0, 200)); }, placeholder: "Add a caption…", "aria-label": "Caption", maxLength: 200, disabled: busy, enterKeyHint: "enter", style: { width: "100%", boxSizing: "border-box", minHeight: 48, maxHeight: 132, borderRadius: caption.indexOf("\n") >= 0 || caption.length > 34 ? 24 : 999, border: 0, background: "rgba(32,36,42,.92)", color: "#fff", padding: "12px 18px", fontSize: 16, lineHeight: "24px", outline: "none", fontFamily: "inherit", resize: "none", overflowY: "auto", overflowX: "hidden", display: "block", whiteSpace: "pre-wrap", wordBreak: "break-word", textAlign: "left", scrollbarWidth: "none", msOverflowStyle: "none" } }),
+      : h("textarea", { ref: capRef, className: "no-scrollbar", value: caption, rows: 1, onChange: function (e) { setCaption(e.target.value.replace(/\r\n?/g, "\n").slice(0, 200)); }, placeholder: "Add a caption…", "aria-label": "Caption", maxLength: 200, disabled: busy, enterKeyHint: "enter", style: { width: "100%", boxSizing: "border-box", minHeight: 48, maxHeight: 132, borderRadius: 12, border: 0, background: "rgba(32,36,42,.92)", color: "#fff", padding: "12px 18px", fontSize: 16, lineHeight: "24px", outline: "none", fontFamily: "inherit", resize: "none", overflowY: "auto", overflowX: "hidden", display: "block", whiteSpace: "pre-wrap", wordBreak: "break-word", textAlign: "left", scrollbarWidth: "none", msOverflowStyle: "none" } }),
     h("div", { style: { display: "flex", alignItems: "center", gap: 8 } },
       h("button", { onClick: function () { setPanel("aud"); }, disabled: busy, style: { display: "flex", alignItems: "center", gap: 8, height: 44, padding: "0 16px", borderRadius: 999, border: 0, background: "rgba(32,36,42,.92)", color: "#fff", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit", minWidth: 0 } }, h("span", { style: { display: "flex", color: "#fff" } }, _storyAudIcon(audObj, 18, true)), h("span", { style: { whiteSpace: "nowrap" } }, audObj.label)),
       h("div", { style: { flex: 1 } }),
@@ -21430,7 +21429,7 @@ function PbCommentSheet(props) {
             value: commentText,
             onChange: function(e) { setCommentText(e.target.value); pbTyping.ping(e.target.value); },
             placeholder: replyingTo ? ("Reply to @" + ((replyingTo.user_handle || replyingTo.user_name || "User").replace(/^@/, "")) + "...") : ("Comment" + (user && (user.username || user.handle || user.name) ? " us " + String(user.username || user.handle || user.user_name || user.name).replace(/^@/, "") : "")),
-            style: { width: "100%", boxSizing: "border-box", display: "block", background: "var(--rs-surface)", border: "none", borderRadius: 10, padding: "11px 52px 11px 14px", color: "var(--rs-text)", fontSize: 14, lineHeight: "20px", outline: "none", minWidth: 0, resize: "none", overflowY: "hidden", scrollbarWidth: "none", msOverflowStyle: "none", fontFamily: "inherit", whiteSpace: "pre-wrap", wordBreak: "break-word" }
+            style: { width: "100%", boxSizing: "border-box", display: "block", background: "var(--rs-surface)", border: "none", borderRadius: 12, padding: "11px 52px 11px 14px", color: "var(--rs-text)", fontSize: 14, lineHeight: "20px", outline: "none", minWidth: 0, resize: "none", overflowY: "hidden", scrollbarWidth: "none", msOverflowStyle: "none", fontFamily: "inherit", whiteSpace: "pre-wrap", wordBreak: "break-word" }
           }),
           // GIF button — under the comment box, right side
           React.createElement("div", { style: { position: "absolute", right: 6, bottom: 4, display: "flex" } }, React.createElement("button", {
@@ -22542,7 +22541,7 @@ function BentoPostCard({
         ),
         // Search bar
         React.createElement("div", { style:{ padding:"10px 16px 6px", flexShrink:0 } },
-          React.createElement("div", { style:{ display:"flex", alignItems:"center", gap:8, background:"var(--input-bg)", borderRadius:20, padding:"8px 14px" } },
+          React.createElement("div", { style:{ display:"flex", alignItems:"center", gap:8, background:"var(--input-bg)", borderRadius:12, padding:"8px 14px" } },
             React.createElement("svg", { width:16, height:16, viewBox:"0 0 24 24", fill:"none", stroke:"var(--muted)", strokeWidth:1.8, strokeLinecap:"round", strokeLinejoin:"round" },
               React.createElement("path",{d:"M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"})
             ),
@@ -24401,7 +24400,7 @@ function PhotoEditorOverlay({ src, onClose, onSave, onDelete, initialPanel }) {
       onPointerCancel: cropEntry.ratio === 'free' ? endFreeCropGesture : null,
     },
       React.createElement('img', {ref:imgRef, src:workingSrc, alt:'', style:imgPreviewStyle}),
-      (cropEntry.ratio && cropEntry.ratio!=='free') && React.createElement('div', {style:{position:'absolute',bottom:10,left:'50%',transform:'translateX(-50%)',background:'rgba(0,0,0,0.55)',color:'#fff',borderRadius:20,padding:'4px 12px',fontSize:12,fontWeight:600,pointerEvents:'none',whiteSpace:'nowrap'}}, '✥ Drag to reposition'),
+      (cropEntry.ratio && cropEntry.ratio!=='free') && React.createElement('div', {style:{position:'absolute',bottom:10,left:'50%',transform:'translateX(-50%)',background:'rgba(0,0,0,0.55)',color:'#fff',borderRadius:12,padding:'4px 12px',fontSize:12,fontWeight:600,pointerEvents:'none',whiteSpace:'nowrap'}}, '✥ Drag to reposition'),
       freeCropOverlay,
       (activePanel === 'text' || overlayText.trim()) && React.createElement('textarea', {
         value:overlayText,
@@ -24651,7 +24650,7 @@ function LocationPickerOverlay(props) {
       e("span", { style: { fontWeight:900, fontSize:18, lineHeight:1.2, color:"var(--text)", flex:1, minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" } }, "Add Location")
     ),
     e("div", { style: { padding:"12px 16px 8px", flexShrink:0 } },
-      e("label", { style: { display:"flex", alignItems:"center", gap:14, height:48, padding:"0 16px", background:"var(--input-bg)", borderRadius:0, boxSizing:"border-box", cursor:"text" } },
+      e("label", { style: { display:"flex", alignItems:"center", gap:14, height:48, padding:"0 16px", background:"var(--input-bg)", borderRadius:12, boxSizing:"border-box", cursor:"text" } },
         e("svg", { width:24, height:24, viewBox:"0 0 24 24", fill:"none", stroke:"var(--muted)", strokeWidth:1.8, strokeLinecap:"round", strokeLinejoin:"round", style:{ flexShrink:0 }, shapeRendering:"geometricPrecision" },
           e("circle", { cx:11, cy:11, r:7.5 }), e("line", { x1:16.5, y1:16.5, x2:21, y2:21 })
         ),
@@ -24780,7 +24779,7 @@ function TagPeopleOverlay(props) {
       tab==="tag" ? "Friends of people you tag may see this post." : "Invited people must accept. Once they accept, the post shows on their profile too and their name appears next to yours (up to 3)."
     ),
     e("div", { style: { padding:"12px 16px 8px", flexShrink:0 } },
-      e("label", { style: { display:"flex", alignItems:"center", gap:14, height:48, padding:"0 16px", background:"var(--input-bg)", borderRadius:0, boxSizing:"border-box", cursor:"text" } },
+      e("label", { style: { display:"flex", alignItems:"center", gap:14, height:48, padding:"0 16px", background:"var(--input-bg)", borderRadius:12, boxSizing:"border-box", cursor:"text" } },
         e("svg", { width:24, height:24, viewBox:"0 0 24 24", fill:"none", stroke:"var(--muted)", strokeWidth:1.8, strokeLinecap:"round", strokeLinejoin:"round", style:{ flexShrink:0 }, shapeRendering:"geometricPrecision" },
           e("circle", { cx:11, cy:11, r:7.5 }), e("line", { x1:16.5, y1:16.5, x2:21, y2:21 })
         ),
@@ -24981,7 +24980,7 @@ function AudiencePickerOverlay(props) {
     ),
       e("div", { style: { padding:"6px 16px 4px", fontSize:15, lineHeight:"21px", fontWeight:500, color:"var(--muted)", flexShrink:0 } }, "Choose friends who can see this post."),
       e("div", { style: { padding:"12px 16px 8px", flexShrink:0 } },
-        e("label", { style: { display:"flex", alignItems:"center", gap:14, height:48, padding:"0 16px", background:"var(--input-bg)", borderRadius:0, boxSizing:"border-box", cursor:"text" } },
+        e("label", { style: { display:"flex", alignItems:"center", gap:14, height:48, padding:"0 16px", background:"var(--input-bg)", borderRadius:12, boxSizing:"border-box", cursor:"text" } },
           e("svg", { width:24, height:24, viewBox:"0 0 24 24", fill:"none", stroke:"var(--muted)", strokeWidth:1.8, strokeLinecap:"round", strokeLinejoin:"round", style:{ flexShrink:0 }, shapeRendering:"geometricPrecision" },
             e("circle", { cx:11, cy:11, r:7.5 }), e("line", { x1:16.5, y1:16.5, x2:21, y2:21 })
           ),
@@ -25141,7 +25140,7 @@ function GifPickerModal({ onSelect, onClose }) {
       React.createElement('button', { onClick: onClose, style:{ background:'none', border:'none', cursor:'pointer', color:'#111', padding:'8px', display:'flex', alignItems:'center' } },
         React.createElement(BackArrowIcon, { size: 22, color: '#111' })
       ),
-      React.createElement('div', { style:{ flex:1, display:'flex', alignItems:'center', background:'#f0f0f0', borderRadius:20, padding:'8px 14px', gap:8 } },
+      React.createElement('div', { style:{ flex:1, display:'flex', alignItems:'center', background:'#f0f0f0', borderRadius:12, padding:'8px 14px', gap:8 } },
         React.createElement('svg',{width:16,height:16,viewBox:'0 0 24 24',fill:'none',stroke:'#666',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round'},
           React.createElement('path',{d:'M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z'})),
         React.createElement('input', { value:query, onChange:e=>setQuery(e.target.value), ...SH.bind(query), placeholder:'Search GIFs...', autoFocus:true, style:{ flex:1, minWidth:0, background:'none', border:'none', outline:'none', fontSize:14, color:'#111', fontFamily:'inherit', padding:0 } })
@@ -25214,7 +25213,7 @@ function StickerPickerModal({ onSelect, onClose }) {
       React.createElement('button', { onClick: onClose, style:{ background:'none', border:'none', cursor:'pointer', color:'#111', padding:'8px', display:'flex', alignItems:'center' } },
         React.createElement(BackArrowIcon, { size: 22, color: '#111' })
       ),
-      React.createElement('div', { style:{ flex:1, display:'flex', alignItems:'center', background:'#f0f0f0', borderRadius:20, padding:'8px 14px', gap:8 } },
+      React.createElement('div', { style:{ flex:1, display:'flex', alignItems:'center', background:'#f0f0f0', borderRadius:12, padding:'8px 14px', gap:8 } },
         React.createElement('svg',{width:16,height:16,viewBox:'0 0 24 24',fill:'none',stroke:'#666',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round'}, React.createElement('path',{d:'M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z'})),
         React.createElement('input', { value:query, onChange:e=>setQuery(e.target.value), ...SH.bind(query), placeholder:'Search stickers...', autoFocus:true, style:{ flex:1, minWidth:0, background:'none', border:'none', outline:'none', fontSize:14, color:'#111', fontFamily:'inherit', padding:0 } })
       ),
@@ -25318,7 +25317,7 @@ function VideoStickerPickerModal({ onSelect, onClose }) {
       React.createElement("div", { style: { display: "flex", gap: 8, background: "#303133", borderRadius: 22, padding: 4, marginBottom: 12 } },
         [["emoji","Emoji"],["avatar","Avatar"],["gif","GIF"]].map(([value, label]) => React.createElement("button", { key: value, type: "button", "data-pill-keep": "1", "aria-pressed": tab === value, onClick: () => { setTab(value); setQuery(""); }, style: { flex: "1 1 0", minWidth: 0, height: 38, border: 0, borderRadius: 18, padding: "0 4px", background: tab === value ? "#111" : "transparent", color: tab === value ? "#fff" : "rgba(255,255,255,0.72)", fontWeight: 700, fontSize: 14, textTransform: "none", letterSpacing: 0, whiteSpace: "nowrap", cursor: "pointer", fontFamily: "inherit" } }, label))
       ),
-      React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.12)", borderRadius: 20, padding: "8px 14px", marginBottom: 10, flexShrink: 0 } },
+      React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.12)", borderRadius: 12, padding: "8px 14px", marginBottom: 10, flexShrink: 0 } },
         React.createElement("svg", { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "rgba(255,255,255,0.6)", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, style: { flexShrink: 0 } }, React.createElement("path", { d: "M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" })),
         React.createElement("input", { value: query, onChange: e => setQuery(e.target.value), ...SH.bind(query), placeholder: tab === "gif" ? "Search stickers..." : "Search emoji...", autoComplete: "off", autoCapitalize: "none", spellCheck: false, style: { flex: 1, minWidth: 0, background: "none", border: "none", outline: "none", fontSize: 14, color: "#fff", fontFamily: "inherit", padding: 0 } })
       ),
@@ -25779,7 +25778,7 @@ function MusicPickerModal({ onSelect, onClose, showToast }) {
         /*#__PURE__*/React.createElement(BackArrowIcon, { size: 28 })
       ),
       /* Search bar — identical to the POST app Search tab */
-      /*#__PURE__*/React.createElement("label", { style:{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:14, height:48, padding:"0 16px", background:"var(--input-bg)", borderRadius:0, boxSizing:"border-box", cursor:"text" } },
+      /*#__PURE__*/React.createElement("label", { style:{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:14, height:48, padding:"0 16px", background:"var(--input-bg)", borderRadius:12, boxSizing:"border-box", cursor:"text" } },
         /*#__PURE__*/React.createElement("svg",{width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"var(--muted)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round",style:{flexShrink:0}},
           /*#__PURE__*/React.createElement("circle",{cx:11,cy:11,r:7.5}),/*#__PURE__*/React.createElement("line",{x1:16.5,y1:16.5,x2:21,y2:21})),
         /*#__PURE__*/React.createElement("input", { value:query, onChange:e=>setQuery(e.target.value), ...SH.bind(query), placeholder:"Search artists or songs…", autoFocus:true, enterKeyHint:"search", autoComplete:"off", autoCapitalize:"none", spellCheck:false, style:{ flex:1, minWidth:0, height:"100%", background:"transparent", border:"none", outline:"none", fontSize:17, color:"var(--text)", fontFamily:"inherit", padding:0 } }),
@@ -27107,7 +27106,7 @@ function ComposeVideoTrimOverlay({ src, duration, trimStart, trimEnd, setTrimSta
               React.createElement('input', {
                 type: 'text', value: inlineTextDraft, onChange: event => setInlineTextDraft(event.target.value),
                 placeholder: 'Type text…', maxLength: 80, autoFocus: true,
-                style: { flex: '1 1 auto', minWidth: 0, width: 0, height: 30, boxSizing: 'border-box', background: 'transparent', border: 'none', borderRadius: 0, padding: '0 4px', color: '#fff', fontSize: 14, fontWeight: 300, outline: 'none' },
+                style: { flex: '1 1 auto', minWidth: 0, width: 0, height: 30, boxSizing: 'border-box', background: 'transparent', border: 'none', borderRadius: 12, padding: '0 4px', color: '#fff', fontSize: 14, fontWeight: 300, outline: 'none' },
                 onKeyDown: event => {
                   if (event.key === 'Enter' && inlineTextDraft.trim()) {
                     applyInlineText();
@@ -28091,7 +28090,7 @@ function ThinCloseX(props) {
       onDeleted && onDeleted(true);
     } catch (e) { fail(e, "Couldn't delete the page"); setSaving(false); }
   };
-  const inp = { width: "100%", height: 44, background: "transparent", border: "none", borderBottom: "1px solid var(--border)", borderRadius: 0, padding: "0", margin: 0, color: "var(--text)", fontSize: 17, lineHeight: "44px", fontWeight: 400, fontFamily: "inherit", outline: "none", boxSizing: "border-box", display: "block", WebkitAppearance: "none", MozAppearance: "none", appearance: "none" };
+  const inp = { width: "100%", height: 44, background: "var(--input-bg)", border: "1px solid var(--border)", borderRadius: 12, padding: "0 12px", boxSizing: "border-box", margin: 0, color: "var(--text)", fontSize: 17, lineHeight: "44px", fontWeight: 400, fontFamily: "inherit", outline: "none", boxSizing: "border-box", display: "block", WebkitAppearance: "none", MozAppearance: "none", appearance: "none" };
   const lab = { fontSize: 16, fontWeight: 700, color: "var(--text)", margin: "0 0 2px", display: "block", lineHeight: "22px" };
   const field = (label, el, sub) => h("div", { key: label, style: { marginBottom: 20 } }, h("label", { style: lab }, label), el, sub ? h("div", { style: { fontSize: 13, lineHeight: "18px", color: "var(--muted, #888)", margin: "6px 0 0" } }, sub) : null);
   const chevron = h("svg", { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "var(--muted, #888)", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", style: { position: "absolute", right: 2, top: 13, pointerEvents: "none" } }, h("path", { d: "M6 9l6 6 6-6" }));
@@ -28115,11 +28114,11 @@ function ThinCloseX(props) {
     renderCropPage(),
     field("Page name", h("input", { value: name, maxLength: 60, onChange: ev => setName(ev.target.value), placeholder: "e.g. Page Name", style: inp })),
     field("Username", isEdit
-      ? h("div", { style: { display: "flex", alignItems: "center", height: 44, borderBottom: "1px solid var(--border)", opacity: 0.7 } }, h("span", { style: { fontSize: 17, fontFamily: "inherit", lineHeight: "44px", color: "var(--muted, #888)" } }, "@"), h("span", { style: { ...inp, borderBottom: "none", paddingLeft: 0, width: "auto", flex: 1, minWidth: 0 } }, username))
+      ? h("div", { style: { display: "flex", alignItems: "center", height: 44, border: "1px solid var(--border)", borderRadius: 12, background: "var(--input-bg)", padding: "0 0 0 12px", boxSizing: "border-box", opacity: 0.7 } }, h("span", { style: { fontSize: 17, fontFamily: "inherit", lineHeight: "44px", color: "var(--muted, #888)" } }, "@"), h("span", { style: { ...inp, border: "none", background: "transparent", paddingLeft: 0, width: "auto", flex: 1, minWidth: 0 } }, username))
       : h("div", null,
-          h("div", { style: { display: "flex", alignItems: "center", height: 44, borderBottom: "1px solid var(--border)" } },
+          h("div", { style: { display: "flex", alignItems: "center", height: 44, border: "1px solid var(--border)", borderRadius: 12, background: "var(--input-bg)", padding: "0 0 0 12px", boxSizing: "border-box" } },
             h("span", { style: { fontSize: 17, fontFamily: "inherit", lineHeight: "44px", color: "var(--muted, #888)" } }, "@"),
-            h("input", { value: username, maxLength: 20, autoCapitalize: "none", autoCorrect: "off", onChange: ev => setUsername(ev.target.value.replace(/^@/, "").toLowerCase()), placeholder: "userpage", style: { ...inp, borderBottom: "none", paddingLeft: 0, width: "auto", flex: 1, minWidth: 0 } })),
+            h("input", { value: username, maxLength: 20, autoCapitalize: "none", autoCorrect: "off", onChange: ev => setUsername(ev.target.value.replace(/^@/, "").toLowerCase()), placeholder: "userpage", style: { ...inp, border: "none", background: "transparent", paddingLeft: 0, width: "auto", flex: 1, minWidth: 0 } })),
           unState && unState.msg ? h("div", { style: { fontSize: 13, marginTop: 5, fontWeight: 700, color: unState.ok === true ? "#00A152" : unState.ok === false ? "#E53935" : "var(--muted, #888)" } }, unState.msg) : null)),
     field("Category", h(CategoryPicker, { value: category, onChange: v => { if (v) setCategory(v); }, inputStyle: inp, profileLayout: true, customList: (!category || PAGE_CATEGORIES.includes(category)) ? PAGE_CATEGORIES : [category].concat(PAGE_CATEGORIES), hideVisibility: true, pickerTitle: "What best describes this page?", pickerSubtitle: "Categories help people find pages like yours. You can change this at any time." })),
     field("Bio", h("textarea", { value: about, maxLength: 500, rows: 1, ref: e => { if (e) { e.style.height = "auto"; e.style.height = e.scrollHeight + "px"; } }, onChange: ev => { setAbout(ev.target.value); ev.target.style.height = "auto"; ev.target.style.height = ev.target.scrollHeight + "px"; }, placeholder: "Write a short bio for this page", style: { ...inp, height: "auto", minHeight: 44, lineHeight: 1.4, padding: "11px 0 8px", overflow: "hidden", resize: "none", overflowY: "hidden", scrollbarWidth: "none", msOverflowStyle: "none" } })),
@@ -28137,7 +28136,7 @@ function ThinCloseX(props) {
         h("div", { style: { flex: 1, minWidth: 0 } },
           h("div", { style: { fontWeight: 800, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, a.name),
           h("div", { style: { fontSize: 13, color: "var(--muted, #888)" } }, (a.handle || "") + (a.is_owner ? " · Owner" : ""))),
-        !a.is_owner && (isOwner || a.id === (user && user.id)) ? h("button", { type: "button", onClick: () => removeAdmin(a), style: { border: "1px solid var(--border)", background: "transparent", color: "var(--text)", borderRadius: 999, padding: "6px 12px", fontWeight: 700, fontSize: 13, cursor: "pointer" } }, a.id === (user && user.id) ? "Leave" : "Remove") : null)),
+        !a.is_owner && (isOwner || a.id === (user && user.id)) ? h("button", { type: "button", onClick: () => removeAdmin(a), style: { border: "1px solid var(--border)", background: "transparent", color: "var(--text)", borderRadius: 12, padding: "6px 12px", fontWeight: 700, fontSize: 13, cursor: "pointer" } }, a.id === (user && user.id) ? "Leave" : "Remove") : null)),
       isOwner ? h("div", null,
         h("input", { value: adminQ, onChange: ev => setAdminQ(ev.target.value), placeholder: "Add an admin: search by name or @username", style: { ...inp, marginTop: 8 } }),
         adminRes.map(u => h("button", { key: u.id, type: "button", onClick: () => addAdmin(u), style: { display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "8px 0", border: "none", background: "transparent", cursor: "pointer", textAlign: "left", color: "var(--text)" } },
@@ -28186,7 +28185,7 @@ function ThinCloseX(props) {
   return h("div", { style: { flex: 1, minHeight: 0, display: "flex", flexDirection: "column" } },
     h("div", { style: { minHeight: 56, display: "flex", alignItems: "center", gap: 8, padding: "0 12px 0 8px", flexShrink: 0, paddingTop: "env(safe-area-inset-top, 0px)" } },
       h("button", { type: "button", "aria-label": "Back", onClick: onBack, style: { width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", border: "none", background: "transparent", color: "var(--text)", cursor: "pointer", flexShrink: 0 } }, h(BackArrowIcon, { size: 24 })),
-      h("label", { style: { flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 14, height: 48, padding: "0 16px", background: "var(--input-bg)", borderRadius: 0, boxSizing: "border-box", cursor: "text" } },
+      h("label", { style: { flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 14, height: 48, padding: "0 16px", background: "var(--input-bg)", borderRadius: 12, boxSizing: "border-box", cursor: "text" } },
         h("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", stroke: "var(--muted)", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", style: { flexShrink: 0 }, shapeRendering: "geometricPrecision" }, h("circle", { cx: 11, cy: 11, r: 7.5 }), h("line", { x1: 16.5, y1: 16.5, x2: 21, y2: 21 })),
         h("input", { ref: inputRef, type: "text", value: q, onChange: ev => setQ(ev.target.value), onFocus: shb.onFocus, onBlur: shb.onBlur, onKeyDown: shb.onKeyDown, enterKeyHint: "search", placeholder: "Search pages", autoCapitalize: "none", autoCorrect: "off", autoComplete: "off", style: { flex: 1, minWidth: 0, height: "100%", border: "none", outline: "none", background: "transparent", color: "var(--text)", fontSize: 17, fontFamily: "inherit", padding: 0 } }),
         q ? h("button", { type: "button", "aria-label": "Clear", onClick: () => { setQ(""); try { inputRef.current && inputRef.current.focus(); } catch (_) {} }, style: { border: "none", background: "transparent", color: "var(--muted, #888)", cursor: "pointer", padding: 0, display: "flex" } }, h(ThinCloseX, { size: 22, sw: 1.6 })) : null)),
@@ -29679,7 +29678,7 @@ function ComposeModal({
     ),
     /* ── Bottom: textarea pinned to bottom ── */
     /*#__PURE__*/React.createElement("div", { style: { flexShrink: 0, padding: "8px 16px calc(8px + env(safe-area-inset-bottom, 0px))" } },
-      /*#__PURE__*/React.createElement("textarea", { ref: altTextInputRef, className: "no-scrollbar", value: altText, onChange: e => setAltText(e.target.value.slice(0, 1000)), placeholder: "Describe this photo or video…", maxLength: 1000, rows: 1, style: { width: "100%", height: 38, minHeight: 38, maxHeight: "45vh", background: "transparent", border: "none", borderBottom: "1px solid var(--border)", borderRadius: 0, padding: "4px 0 7px", fontSize: 20, lineHeight: 1.35, color: "var(--text)", resize: "none", overflowY: "hidden", scrollbarWidth: "none", msOverflowStyle: "none", fontFamily: "inherit", boxSizing: "border-box", outline: "none" } }),
+      /*#__PURE__*/React.createElement("textarea", { ref: altTextInputRef, className: "no-scrollbar", value: altText, onChange: e => setAltText(e.target.value.slice(0, 1000)), placeholder: "Describe this photo or video…", maxLength: 1000, rows: 1, style: { width: "100%", height: 38, minHeight: 38, maxHeight: "45vh", background: "var(--input-bg)", border: "1px solid var(--border)", borderRadius: 12, padding: "4px 12px 7px", fontSize: 20, lineHeight: 1.35, color: "var(--text)", resize: "none", overflowY: "hidden", scrollbarWidth: "none", msOverflowStyle: "none", fontFamily: "inherit", boxSizing: "border-box", outline: "none" } }),
       /*#__PURE__*/React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 4 } },
         /*#__PURE__*/React.createElement("span", { style: { fontSize: 14, fontWeight: 700, color: "var(--muted)" } }, "What is alt text?"),
         /*#__PURE__*/React.createElement("span", { style: { fontSize: 14, fontWeight: 700, color: altText.length > 950 ? COLORS.red : "var(--muted)" } }, altText.length + " / 1000")
@@ -30438,7 +30437,7 @@ function ComposeModal({
         /* TEXT panel */
         videoEditorTab === 'text' && React.createElement('div', null,
           React.createElement('div', { style: { color: '#ccc', fontSize: 13, fontWeight: 700, marginBottom: 10 } }, 'Add text overlay'),
-          React.createElement('input', { type: 'text', value: newVideoText, onChange: e => setNewVideoText(e.target.value), placeholder: 'Type something…', maxLength: 180, style: { width: '100%', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 10, padding: '10px 14px', color: '#fff', fontSize: 15, outline: 'none', boxSizing: 'border-box', marginBottom: 12, fontFamily: 'inherit' } }),
+          React.createElement('input', { type: 'text', value: newVideoText, onChange: e => setNewVideoText(e.target.value), placeholder: 'Type something…', maxLength: 180, style: { width: '100%', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 12, padding: '10px 14px', color: '#fff', fontSize: 15, outline: 'none', boxSizing: 'border-box', marginBottom: 12, fontFamily: 'inherit' } }),
           React.createElement('div', { style: { color: '#aaa', fontSize: 12, fontWeight: 700, marginBottom: 7 } }, 'Text style'),
           React.createElement('div', { style: { display: 'flex', gap: 6, overflowX: 'auto', padding: '2px 0 10px', scrollbarWidth: 'none' } },
             [
@@ -30756,7 +30755,7 @@ function ComposeModal({
           )
         ),
         React.createElement("div", { style: { position: "absolute", left: 0, right: 0, bottom: 10, display: "flex", justifyContent: "center", gap: 8, zIndex: 3, pointerEvents: "none" } },
-          [0, 1].map(i => React.createElement("button", { key: i, type: "button", "aria-label": i === 0 ? "Articles" : "Photo", onClick: e => { e.stopPropagation(); try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (_) {} setComposeEmptyPage(i); }, style: { pointerEvents: "auto", width: composeEmptyPage === i ? 20 : 8, height: 8, padding: 0, border: "none", borderRadius: 8, background: "var(--text)", opacity: composeEmptyPage === i ? 0.85 : 0.22, cursor: "pointer", transition: "width .25s, opacity .25s" } })))
+          [0, 1].map(i => React.createElement("button", { key: i, type: "button", "aria-label": i === 0 ? "Articles" : "Photo", onClick: e => { e.stopPropagation(); try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (_) {} setComposeEmptyPage(i); }, style: { pointerEvents: "auto", width: composeEmptyPage === i ? 20 : 8, height: 8, padding: 0, border: "none", borderRadius: 12, background: "var(--text)", opacity: composeEmptyPage === i ? 0.85 : 0.22, cursor: "pointer", transition: "width .25s, opacity .25s" } })))
       ),
       React.createElement("textarea", { className: "no-scrollbar compose-white-ph", value: text, onChange: e => setText(e.target.value), placeholder: composeHasMedia ? "Your thoughts begin here..." : "", style: { width: "100%", flex: composeHasMedia ? undefined : 1, minHeight: composeHasMedia ? 80 : 240, resize: "none", border: "none", background: "transparent", outline: "none", overflowY: "auto", scrollbarWidth: "none", msOverflowStyle: "none", fontSize: composeHasMedia ? 18 : 20, lineHeight: 1.5, color: "var(--text)", fontFamily: "inherit", boxSizing: "border-box" } })
     ),
@@ -31761,7 +31760,7 @@ function StatusPickerModal({currentStatus, onSelect, onClose}) {
       h("div", { style: { padding: "6px 28px 8px" } },
         h("input", { autoFocus: true, value: customText, maxLength: 24, placeholder: "Type your category", onChange: e => setCustomText(e.target.value),
           onKeyDown: e => { if (e.key === "Enter" && ok) onSelect("custom:" + customText.trim()); },
-          style: { width: "100%", boxSizing: "border-box", border: "none", borderBottom: "1px solid var(--text)", background: "transparent", outline: "none", textAlign: "center", fontFamily: "inherit", fontSize: 17, fontWeight: 400, letterSpacing: ".04em", color: "var(--text)", padding: "10px 0", borderRadius: 0 } })),
+          style: { width: "100%", boxSizing: "border-box", border: "1px solid var(--border)", background: "var(--input-bg)", outline: "none", textAlign: "center", fontFamily: "inherit", fontSize: 17, fontWeight: 400, letterSpacing: ".04em", color: "var(--text)", padding: "10px 12px", borderRadius: 12 } })),
       h("div", { style: { display: "flex", justifyContent: "center", gap: 18, padding: "18px 20px 6px" } },
         h("button", { onClick: () => setMode("grid"), style: textBtn }, "Back"),
         h("button", { onClick: () => { if (ok) onSelect("custom:" + customText.trim()); }, disabled: !ok, style: Object.assign({}, textBtn, { fontWeight: 700, opacity: ok ? 1 : .35, cursor: ok ? "pointer" : "default" }) }, "Done")));
@@ -33576,7 +33575,7 @@ React.createElement("div",{style:{display:"flex",alignItems:"center",justifyCont
 ),
 
 React.createElement("div",{style:{padding:"12px 16px 8px"}},
-  React.createElement("label",{style:{display:"flex",alignItems:"center",gap:14,height:48,padding:"0 16px",background:"var(--input-bg)",borderRadius:0,boxSizing:"border-box",cursor:"text"}},
+  React.createElement("label",{style:{display:"flex",alignItems:"center",gap:14,height:48,padding:"0 16px",background:"var(--input-bg)",borderRadius:12,boxSizing:"border-box",cursor:"text"}},
     React.createElement("svg",{width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"var(--muted)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round",style:{flexShrink:0},shapeRendering:"geometricPrecision"},React.createElement("circle",{cx:11,cy:11,r:7.5}),React.createElement("line",{x1:16.5,y1:16.5,x2:21,y2:21})),
     React.createElement("input",{type:"text",value:search,onChange:function(e){setSearch(e.target.value);},onFocus:SHchat.bind(search).onFocus,onBlur:SHchat.bind(search).onBlur,onKeyDown:SHchat.bind(search).onKeyDown,placeholder:"Search",style:{flex:1,minWidth:0,height:"100%",border:"none",outline:"none",background:"transparent",color:"var(--text)",fontSize:17,fontFamily:"inherit",padding:0}})
   )
@@ -33777,7 +33776,7 @@ return React.createElement("div",{style:{position:"fixed",inset:0,background:"va
 
   /* ── Search (same position/design as Friends tab) ── */
   React.createElement("div",{style:{padding:"12px 16px 8px",flexShrink:0}},
-    React.createElement("label",{style:{display:"flex",alignItems:"center",gap:14,height:48,padding:"0 16px",background:"var(--input-bg)",borderRadius:0,boxSizing:"border-box",cursor:"text"}},
+    React.createElement("label",{style:{display:"flex",alignItems:"center",gap:14,height:48,padding:"0 16px",background:"var(--input-bg)",borderRadius:12,boxSizing:"border-box",cursor:"text"}},
       React.createElement("svg",{width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"var(--muted)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round",style:{flexShrink:0},shapeRendering:"geometricPrecision"},React.createElement("circle",{cx:11,cy:11,r:7.5}),React.createElement("line",{x1:16.5,y1:16.5,x2:21,y2:21})),
       React.createElement("input",{value:peopleQuery,onChange:function(e){setPeopleQuery(e.target.value);},onFocus:SHppl.bind(peopleQuery).onFocus,onBlur:SHppl.bind(peopleQuery).onBlur,onKeyDown:SHppl.bind(peopleQuery).onKeyDown,placeholder:"Search",type:"text",autoComplete:"off",autoCapitalize:"none",spellCheck:false,"aria-label":"Search friends",style:{flex:1,minWidth:0,height:"100%",border:"none",outline:"none",background:"transparent",color:"var(--text)",fontSize:17,fontFamily:"inherit",padding:0}}),
       peopleQuery&&React.createElement("button",{type:"button",onClick:function(e){e.preventDefault();setPeopleQuery("");},"aria-label":"Clear search",style:{border:0,background:"none",color:"var(--muted)",cursor:"pointer",padding:0,display:"flex",alignItems:"center",flexShrink:0}},React.createElement("svg",{width:18,height:18,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2.2,strokeLinecap:"round"},React.createElement("line",{x1:6,y1:6,x2:18,y2:18}),React.createElement("line",{x1:18,y1:6,x2:6,y2:18})))
@@ -34032,7 +34031,7 @@ return React.createElement("div",{style:{position:"fixed",inset:0,background:"va
   ),
 
   React.createElement("div",{style:{padding:"8px 16px 10px",background:"var(--nav-bg)",borderBottom:"none",flexShrink:0}},
-    React.createElement("label",{style:{display:"flex",alignItems:"center",gap:14,height:48,padding:"0 16px",background:"var(--input-bg)",borderRadius:0,boxSizing:"border-box",cursor:"text"}},
+    React.createElement("label",{style:{display:"flex",alignItems:"center",gap:14,height:48,padding:"0 16px",background:"var(--input-bg)",borderRadius:12,boxSizing:"border-box",cursor:"text"}},
       React.createElement("svg",{width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"var(--muted)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round",style:{flexShrink:0},shapeRendering:"geometricPrecision"},React.createElement("circle",{cx:11,cy:11,r:7.5}),React.createElement("line",{x1:16.5,y1:16.5,x2:21,y2:21})),
       React.createElement("input",{type:"text",placeholder:"Name, @username...",value:search,onChange:function(e){setSearch(e.target.value);},onFocus:SH.bind(search).onFocus,onBlur:SH.bind(search).onBlur,onKeyDown:SH.bind(search).onKeyDown,style:{flex:1,minWidth:0,height:"100%",border:"none",outline:"none",background:"transparent",color:"var(--text)",fontSize:17,fontFamily:"inherit",padding:0}}),
       search&&React.createElement("button",{type:"button",onClick:function(e){e.preventDefault();setSearch("");},"aria-label":"Clear",style:{background:"none",border:"none",cursor:"pointer",color:"var(--muted)",padding:2,display:"flex",alignItems:"center"}},React.createElement("svg",{width:18,height:18,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2.2,strokeLinecap:"round"},React.createElement("path",{d:"M6 6l12 12M18 6L6 18"})))
@@ -34611,7 +34610,7 @@ return React.createElement("div",{style:{position:"fixed",inset:0,zIndex:100,bac
 groupSearchOpen&&React.createElement("div",{style:{position:"fixed",inset:0,zIndex:1000,background:"var(--bg)",display:"flex",flexDirection:"column",WebkitFontSmoothing:"antialiased",textRendering:"optimizeLegibility"}},
   React.createElement("div",{style:{display:"flex",alignItems:"center",gap:14,padding:"0 16px",height:64,boxSizing:"border-box",background:"var(--nav-bg)",borderBottom:"none",flexShrink:0}},
     React.createElement("button",{onClick:function(){setGroupSearchOpen(false);setShowGroupInfo(true);},"aria-label":"Back",style:{background:"none",border:"none",cursor:"pointer",color:"var(--text)",padding:"4px 4px 4px 0",display:"flex",alignItems:"center",WebkitTapHighlightColor:"transparent"}},React.createElement(BackArrowIcon, { size: 24 })),
-    React.createElement("label",{style:{flex:1,minWidth:0,display:"flex",alignItems:"center",gap:14,background:"var(--input-bg)",borderRadius:0,padding:"0 16px",height:48,boxSizing:"border-box",cursor:"text"}},
+    React.createElement("label",{style:{flex:1,minWidth:0,display:"flex",alignItems:"center",gap:14,background:"var(--input-bg)",borderRadius:12,padding:"0 16px",height:48,boxSizing:"border-box",cursor:"text"}},
       React.createElement("svg",{width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"var(--muted)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round",style:{flexShrink:0},shapeRendering:"geometricPrecision"},React.createElement("circle",{cx:11,cy:11,r:7.5}),React.createElement("line",{x1:16.5,y1:16.5,x2:21,y2:21})),
       React.createElement("input",{autoFocus:true,value:groupSearchQuery,onChange:function(e){setGroupSearchQuery(e.target.value);},onFocus:SHgrp.bind(groupSearchQuery).onFocus,onBlur:SHgrp.bind(groupSearchQuery).onBlur,onKeyDown:SHgrp.bind(groupSearchQuery).onKeyDown,placeholder:"Search...",style:{flex:1,border:0,outline:"none",background:"transparent",color:"var(--text)",fontSize:17,fontFamily:"inherit",minWidth:0,padding:0}})
     ),
@@ -34647,7 +34646,7 @@ addMembersOpen&&React.createElement("div",{style:{position:"fixed",inset:0,backg
       groupData&&groupData.avatar_photo?React.createElement("img",{src:groupData.avatar_photo,alt:"Group avatar",style:{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center",display:"block",background:"var(--input-bg)"},decoding:"async",draggable:false}):React.createElement("svg",{width:42,height:42,viewBox:"0 0 24 24",fill:"white"},React.createElement("path",{d:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"}),React.createElement("circle",{cx:9,cy:7,r:4}),React.createElement("path",{d:"M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"})),
       React.createElement("span",{style:{position:"absolute",bottom:0,left:0,right:0,background:"rgba(0,0,0,.5)",fontSize:13,fontWeight:700,lineHeight:"16px",color:"#fff",padding:"6px 0 8px"}},"Edit")
     ),
-    editingGroupName?React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6,margin:"16px auto 0",maxWidth:340}},React.createElement("input",{autoFocus:true,type:"text",value:groupNameDraft,onChange:function(e){setGroupNameDraft(e.target.value);},onKeyDown:function(e){if(e.key==="Enter")saveGroupName();if(e.key==="Escape"){setGroupNameDraft((groupData&&groupData.name)||"Group");setEditingGroupName(false);}},maxLength:60,style:{flex:1,minWidth:0,border:"1px solid var(--border)",borderRadius:10,padding:"10px 12px",background:"var(--input-bg)",color:"var(--text)",fontSize:17,outline:"none"}}),React.createElement("button",{onClick:saveGroupName,disabled:savingGroupName,style:{border:"none",borderRadius:10,padding:"10px 12px",background:COLORS.blue,color:"#fff",fontWeight:700,cursor:"pointer"}},savingGroupName?"…":"Save")):React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"center",gap:8,marginTop:16}},React.createElement("div",{style:{fontWeight:800,fontSize:27,lineHeight:"32px",letterSpacing:-.2}},(groupData&&groupData.name)||"Group"),React.createElement("button",{onClick:function(){setGroupNameDraft((groupData&&groupData.name)||"Group");setEditingGroupName(true);},style:{border:"none",background:"transparent",color:COLORS.blue,fontWeight:700,fontSize:16,cursor:"pointer",padding:"6px",fontFamily:"inherit",WebkitTapHighlightColor:"transparent"}},"Edit")),
+    editingGroupName?React.createElement("div",{style:{display:"flex",alignItems:"center",gap:6,margin:"16px auto 0",maxWidth:340}},React.createElement("input",{autoFocus:true,type:"text",value:groupNameDraft,onChange:function(e){setGroupNameDraft(e.target.value);},onKeyDown:function(e){if(e.key==="Enter")saveGroupName();if(e.key==="Escape"){setGroupNameDraft((groupData&&groupData.name)||"Group");setEditingGroupName(false);}},maxLength:60,style:{flex:1,minWidth:0,border:"1px solid var(--border)",borderRadius:12,padding:"10px 12px",background:"var(--input-bg)",color:"var(--text)",fontSize:17,outline:"none"}}),React.createElement("button",{onClick:saveGroupName,disabled:savingGroupName,style:{border:"none",borderRadius:10,padding:"10px 12px",background:COLORS.blue,color:"#fff",fontWeight:700,cursor:"pointer"}},savingGroupName?"…":"Save")):React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"center",gap:8,marginTop:16}},React.createElement("div",{style:{fontWeight:800,fontSize:27,lineHeight:"32px",letterSpacing:-.2}},(groupData&&groupData.name)||"Group"),React.createElement("button",{onClick:function(){setGroupNameDraft((groupData&&groupData.name)||"Group");setEditingGroupName(true);},style:{border:"none",background:"transparent",color:COLORS.blue,fontWeight:700,fontSize:16,cursor:"pointer",padding:"6px",fontFamily:"inherit",WebkitTapHighlightColor:"transparent"}},"Edit")),
     React.createElement("div",{style:{marginTop:4,color:"var(--muted)",fontSize:16,lineHeight:"22px"}},"Group · "+((groupData&&groupData.members&&groupData.members.length)||0)+" members"),
     React.createElement("div",{style:{marginTop:20,display:"flex",justifyContent:"center",gap:12}},
       [
@@ -34975,7 +34974,7 @@ React.createElement("div",{style:{flexShrink:0,paddingBottom:"env(safe-area-inse
         onChange:function(e){var next=e.target.value;setText(next);if(!groupWsRef.current||groupWsRef.current.readyState!==1||!groupId)return;if(next.trim()&&!groupTypingSentRef.current){groupTypingSentRef.current=true;groupWsRef.current.send(JSON.stringify({type:"typing",group_id:groupId,is_typing:true}));}if(groupTypingTimerRef.current.__self)clearTimeout(groupTypingTimerRef.current.__self);if(!next.trim()){stopGroupTyping();return;}groupTypingTimerRef.current.__self=setTimeout(stopGroupTyping,2500);},
         onKeyDown:function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}},
         placeholder:editingGC?"Edit message...":"Message...",rows:1,
-        style:{width:"100%",padding:"10px 46px 10px 14px",borderRadius:22,border:"1px solid var(--border)",background:"var(--input-bg)",color:"var(--text)",fontSize:15,outline:"none",resize:"none",maxHeight:100,overflowY:"auto",boxSizing:"border-box"}
+        style:{width:"100%",padding:"10px 46px 10px 14px",borderRadius:12,border:"1px solid var(--border)",background:"var(--input-bg)",color:"var(--text)",fontSize:15,outline:"none",resize:"none",maxHeight:100,overflowY:"auto",boxSizing:"border-box"}
       }),
       React.createElement("button",{
         onClick:function(){setShowGifPickerGC(true);},
@@ -36957,7 +36956,7 @@ function MessagesTab({ token, user, showToast, initialChatUser, onChatOpened, on
             ref: dmInputRef, type: 'text', placeholder: editingMsg ? 'Edit message...' : 'Message...', value: input,
             onChange: handleInputChange,
             onKeyDown: e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } },
-            style: { flex: 1, width: '100%', padding: '10px 48px 10px 14px', borderRadius: 22, border: '1px solid var(--border)', background: 'var(--input-bg)', color: 'var(--text)', fontSize: 15, outline: 'none', boxSizing: 'border-box' }
+            style: { flex: 1, width: '100%', padding: '10px 48px 10px 14px', borderRadius: 12, border: '1px solid var(--border)', background: 'var(--input-bg)', color: 'var(--text)', fontSize: 15, outline: 'none', boxSizing: 'border-box' }
           }),
           /* GIF button inside input */
           React.createElement('button', {
@@ -38350,7 +38349,7 @@ function ProfileTabSkeleton() {
       setSaving(false);
     }
   };
-  const editFieldStyle = {width:"100%", background:"transparent", border:"none", borderBottom:"1px solid var(--border)", borderRadius:0, padding:"6px 0 5px", color:"var(--text)", fontSize:17, lineHeight:1.4, fontWeight:400, fontFamily:"inherit", outline:"none", boxSizing:"border-box"};
+  const editFieldStyle = {width:"100%", boxSizing:"border-box", background:"var(--input-bg)", border:"1px solid var(--border)", borderRadius:12, padding:"6px 12px 5px", color:"var(--text)", fontSize:17, lineHeight:1.4, fontWeight:400, fontFamily:"inherit", outline:"none", boxSizing:"border-box"};
   const fmtNum = n => fmtCompactCount(n);
   const renderProfileMediaSheet = () => {
     if (!profileMediaSheet) return null;
@@ -38705,7 +38704,7 @@ function ProfileTabSkeleton() {
     placeholder: ph,
     type: type,
     style: editFieldStyle
-  }))), /*#__PURE__*/React.createElement("div", {style:{marginBottom:18}}, /*#__PURE__*/React.createElement("div", {style:{fontSize:16,color:"var(--text)",fontWeight:600,letterSpacing:0,marginBottom:5}}, "Username"), /*#__PURE__*/React.createElement("div", {style:{display:"flex",alignItems:"center",borderBottom:"1px solid var(--border)"}}, /*#__PURE__*/React.createElement("span", {style:{fontSize:16,fontFamily:"inherit",lineHeight:1.35,color:COLORS.muted,padding:"4px 0 3px"}}, "@"), /*#__PURE__*/React.createElement("input", {value:username, onChange:e=>setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g,"")), placeholder:"username", style:{...editFieldStyle,borderBottom:"none",paddingLeft:0,width:"auto",flex:1,minWidth:0}}))), [["Location", location, setLocation, "City, Country", "text"], ["Website", website, setWebsite, "https://yoursite.com", "url"]].map(([label, val, setter, ph, type]) => /*#__PURE__*/React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("div", {style:{marginBottom:18}}, /*#__PURE__*/React.createElement("div", {style:{fontSize:16,color:"var(--text)",fontWeight:600,letterSpacing:0,marginBottom:5}}, "Username"), /*#__PURE__*/React.createElement("div", {style:{display:"flex",alignItems:"center",border:"1px solid var(--border)",borderRadius:12,background:"var(--input-bg)",padding:"0 0 0 12px",boxSizing:"border-box"}}, /*#__PURE__*/React.createElement("span", {style:{fontSize:16,fontFamily:"inherit",lineHeight:1.35,color:COLORS.muted,padding:"4px 0 3px"}}, "@"), /*#__PURE__*/React.createElement("input", {value:username, onChange:e=>setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g,"")), placeholder:"username", style:{...editFieldStyle,border:"none",background:"transparent",paddingLeft:0,width:"auto",flex:1,minWidth:0}}))), [["Location", location, setLocation, "City, Country", "text"], ["Website", website, setWebsite, "https://yoursite.com", "url"]].map(([label, val, setter, ph, type]) => /*#__PURE__*/React.createElement("div", {
     key: label,
     style: {
       marginBottom:18
@@ -39004,7 +39003,7 @@ function QuickMenuDropdown({
       /*#__PURE__*/React.createElement("svg", {width:17,height:17,viewBox:"0 0 24 24",fill:"none",stroke:"#888",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round",style:{position:"absolute",left:13,top:"50%",transform:"translateY(-50%)",pointerEvents:"none",zIndex:1}},
         React.createElement("path",{d:"M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"})
       ),
-      /*#__PURE__*/React.createElement("input", {type:"text",placeholder:"Search menu...",value:menuSearch,onChange:function(e){setMenuSearch(e.target.value);},onFocus:SHmenu.bind(menuSearch).onFocus,onBlur:SHmenu.bind(menuSearch).onBlur,onKeyDown:SHmenu.bind(menuSearch).onKeyDown,style:{width:"100%",padding:"9px 12px 9px 38px",borderRadius:20,border:"1px solid var(--border)",background:"var(--input-bg)",color:"var(--text)",fontSize:13,outline:"none",boxSizing:"border-box"}})
+      /*#__PURE__*/React.createElement("input", {type:"text",placeholder:"Search menu...",value:menuSearch,onChange:function(e){setMenuSearch(e.target.value);},onFocus:SHmenu.bind(menuSearch).onFocus,onBlur:SHmenu.bind(menuSearch).onBlur,onKeyDown:SHmenu.bind(menuSearch).onKeyDown,style:{width:"100%",padding:"9px 12px 9px 38px",borderRadius:12,border:"1px solid var(--border)",background:"var(--input-bg)",color:"var(--text)",fontSize:13,outline:"none",boxSizing:"border-box"}})
     )
   ), SHmenu.render(menuSearch, function(w){ setMenuSearch(w); }), /*#__PURE__*/React.createElement("div", {
     style: { padding: '0 20px 32px', maxWidth: 500, width: '100%', margin: '0 auto' }
@@ -39272,9 +39271,9 @@ function AccountRecoveryScreen({
     return () => clearTimeout(t);
   }, [resendTimer]);
   const inputStyle = {
-    width: "100%", padding: "10px 0", borderRadius: 0,
-    border: "none", borderBottom: "1px solid var(--border)", fontSize: 15, outline: "none",
-    background: "transparent", color: "var(--text)", boxSizing: "border-box"
+    width: "100%", padding: "10px 12px", borderRadius: 12,
+    border: "1px solid var(--border)", fontSize: 15, outline: "none",
+    background: "var(--input-bg)", color: "var(--text)", boxSizing: "border-box"
   };
   const btnStyle = {
     width: "100%", padding: "13px", borderRadius: 12, border: "none",
@@ -39508,7 +39507,7 @@ function AccountRecoveryScreen({
     { color: "#607D8B", icon: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6", title: "Legal", items: ["Terms of Service", "Community Guidelines", "Privacy Policy"] }
   ];
 
-  var inp = { width: "100%", padding: "10px 0", borderRadius: 0, border: "none", borderBottom: "1px solid var(--border)", background: "transparent", color: "var(--text)", fontSize: 14, outline: "none", boxSizing: "border-box" };
+  var inp = { width: "100%", padding: "10px 12px", borderRadius: 12, border: "1px solid var(--border)", background: "var(--input-bg)", color: "var(--text)", fontSize: 14, outline: "none", boxSizing: "border-box" };
 
   return React.createElement("div", { style: { position: "fixed", inset: 0, zIndex: 2100, background: "var(--bg)", overflowY: "auto" } },
     React.createElement("div", { style: { position: "sticky", top: 0, zIndex: 10, background: "var(--nav-bg)", borderBottom: "1px solid var(--border)", padding: "14px 16px", display: "flex", alignItems: "center", gap: 12 } },
@@ -39888,7 +39887,7 @@ function AccountRecoveryScreen({
            e("textarea", { ref:taRef, rows:1, value:input, maxLength:1000, placeholder:"Ask a question\u2026", "aria-label":"Ask a question",
              onChange:function(ev) { setInput(ev.target.value); },
              onKeyDown:function(ev) { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); send(); } },
-             style:{ flex:1, width:"100%", border:0, borderBottom:0, outline:0, boxShadow:"none", appearance:"none", WebkitAppearance:"none", resize:"none", fontFamily:"inherit", fontSize:16, lineHeight:1.35, color:"var(--text)", background:"transparent", minHeight:30, maxHeight:120, padding:"2px 0", whiteSpace:"pre-wrap", overflowWrap:"anywhere", wordBreak:"break-word", overflowX:"hidden" } }),
+             style:{ flex:1, width:"100%", border:0, borderBottom:0, outline:0, boxShadow:"none", appearance:"none", WebkitAppearance:"none", resize:"none", fontFamily:"inherit", fontSize:16, lineHeight:1.35, color:"var(--text)", background: "var(--input-bg)", minHeight:30, maxHeight:120, padding: "2px 12px", whiteSpace:"pre-wrap", overflowWrap:"anywhere", wordBreak:"break-word", overflowX:"hidden" } }),
            e("div", { style:{ display:"flex", alignItems:"center", justifyContent:"flex-end", marginTop:2 } },
              loading
                ? e("button", { type:"button", disabled:true, "aria-label":"Sending", title:"Sending", style:{ width:36, height:36, flexShrink:0, display:"flex", alignItems:"center", justifyContent:"center", border:0, borderRadius:"50%", padding:0, background:"transparent", color:"#0D9FF3", cursor:"default" } }, e("span", { style:{ display:"block", width:12, height:12, borderRadius:3, background:"currentColor" } }))
@@ -39995,7 +39994,7 @@ function HelpFeedbackTab(props) {
          e("div", { role:"radiogroup", "aria-label":"Area", className:"hfb-noscroll", style:{ maxHeight:"34vh", overflowY:"auto" } }, areas.map(function(r) { return radioRow(r, area === r.k, setArea); })),
          e("div", { className:"hfb-tm", style:{ position:"relative", margin:"14px 4px 0", borderBottom:"2px solid var(--help-line)" } },
            e("textarea", { value:comment, rows:1, placeholder:" ", "aria-label":"Tell us more", onChange:function(ev) { var t = ev.target; setComment(limitWords(t.value)); t.style.height = "auto"; t.style.height = Math.min(Math.max(t.scrollHeight, 58), 120) + "px"; },
-             style:{ display:"block", width:"100%", boxSizing:"border-box", margin:0, padding:"24px 0 6px", height:58, minHeight:58, border:0, borderRadius:0, background:"transparent", color:"var(--text)", fontFamily:"inherit", fontSize:17, lineHeight:1.4, outline:"none", boxShadow:"none", resize:"none", overflow:"hidden", WebkitAppearance:"none", appearance:"none" } }),
+             style:{ display:"block", width:"100%", boxSizing:"border-box", margin:0, padding:"24px 0 6px", height:58, minHeight:58, border:0, borderRadius:12, background:"transparent", color:"var(--text)", fontFamily:"inherit", fontSize:17, lineHeight:1.4, outline:"none", boxShadow:"none", resize:"none", overflow:"hidden", WebkitAppearance:"none", appearance:"none" } }),
            e("label", { style:{ position:"absolute", left:0, pointerEvents:"none", fontSize:13, fontWeight:800, letterSpacing:.5, lineHeight:1.2, textTransform:"uppercase", color:"var(--help-muted)" } }, "Tell us more (optional)")),
          e("div", { style:{ textAlign:"right", fontSize:13, color:"var(--help-muted)", margin:"6px 4px 0" } }, wordCount + "/1000 words"),
          err ? e("div", { role:"alert", style:{ color:"#D93025", fontSize:15, margin:"10px 4px 0" } }, err) : null,
@@ -40122,7 +40121,7 @@ function HelpSendFeedbackPage(props) {
         onChange: function (ev) { var t = ev.target; setComment(limitWords(t.value)); growTa(t); },
         onFocus: function (ev) { var t = ev.target; t.style.borderBottomColor = COLORS.blue; setTimeout(function () { try { t.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_) {} }, 280); },
         onBlur: function (ev) { ev.target.style.borderBottomColor = "var(--border)"; },
-        style: { display: "block", width: "100%", boxSizing: "border-box", minHeight: 40, margin: 0, padding: "6px 0 8px", border: "none", borderBottom: "2px solid var(--border, #d0d4d9)", borderRadius: 0, background: "transparent", color: "var(--text)", fontFamily: "inherit", fontSize: 16, lineHeight: 1.5, outline: "none", boxShadow: "none", resize: "none", overflow: "hidden", WebkitAppearance: "none", appearance: "none" } }),
+        style: { display: "block", width: "100%", boxSizing: "border-box", minHeight: 40, margin: 0, padding: "6px 12px 8px", border: "1px solid var(--border)", borderRadius: 12, background: "var(--input-bg)", color: "var(--text)", fontFamily: "inherit", fontSize: 16, lineHeight: 1.5, outline: "none", boxShadow: "none", resize: "none", overflow: "hidden", WebkitAppearance: "none", appearance: "none" } }),
       h("div", { style: { textAlign: "right", fontSize: 12, color: wordCount >= 1000 ? COLORS.red : "var(--muted)", margin: "6px 2px 0" } }, wordCount + "/1000 words"),
       err ? h("div", { role: "alert", style: { color: COLORS.red, fontSize: 14, fontWeight: 600, margin: "12px 0 0" } }, err) : null);
     footer = pill("Submit", !busy && !!rating, submit, busy);
@@ -42371,9 +42370,9 @@ HELP_EXPLAIN["How to restore your account"] = {
    }
    function renderContact() {
      var lbl = { fontSize:12, fontWeight:800, letterSpacing:.5, textTransform:"uppercase", color:"var(--help-muted)", margin:"22px 0 8px" };
-     var box = { width:"100%", boxSizing:"border-box", padding:"10px 0", borderRadius:0, border:0, borderBottom:"2px solid var(--help-line)", background:"transparent", color:"var(--text)", fontFamily:"inherit", fontSize:17, outline:"none", boxShadow:"none", WebkitAppearance:"none", appearance:"none" };
-     function lineOn(ev) { ev.target.style.borderBottomColor = "var(--help-heading)"; }
-     function lineOff(ev) { ev.target.style.borderBottomColor = "var(--help-line)"; }
+     var box = { width:"100%", boxSizing:"border-box", padding:"10px 12px", borderRadius:12, border:"1px solid var(--help-line)", background:"var(--input-bg)", color:"var(--text)", fontFamily:"inherit", fontSize:17, outline:"none", boxShadow:"none", WebkitAppearance:"none", appearance:"none" };
+     function lineOn(ev) { ev.target.style.borderColor = "var(--help-heading)"; }
+     function lineOff(ev) { ev.target.style.borderColor = "var(--help-line)"; }
      function leave() { setContactOpen(false); setContactDone(null); setContactError(""); if (props.startContact && props.onBack) props.onBack(); }
      return e("div", { className:"post-help-center", style:{ minHeight:"100vh", background:"var(--help-page-bg)", color:"var(--help-heading)" } },
        helpHeader({ onBack:leave, backLabel:"Back to Help Center", onMenu:leave, menuLabel:"Back", extra:null }),
@@ -42775,7 +42774,7 @@ HELP_EXPLAIN["How to restore your account"] = {
                 );
               })
             ),
-           e("textarea",{value:reportText,onChange:function(ev){setReportText(ev.target.value);},placeholder:"Describe what happened...",rows:5,style:{width:"100%",padding:12,borderRadius:10,border:"1px solid var(--border)",background:"var(--input-bg)",color:"var(--text)",resize:"vertical",fontFamily:"inherit",fontSize:14}}),
+           e("textarea",{value:reportText,onChange:function(ev){setReportText(ev.target.value);},placeholder:"Describe what happened...",rows:5,style:{width:"100%",padding:12,borderRadius:12,border:"1px solid var(--border)",background:"var(--input-bg)",color:"var(--text)",resize:"vertical",fontFamily:"inherit",fontSize:14}}),
            e("button",{className:"pb-pill",onClick:submitReport,disabled:!reportText.trim(),style:{width:"100%",marginTop:12,padding:13,border:0,borderRadius:12,background:reportText.trim()?"var(--help-blue)":"var(--border)",color:"#fff",fontWeight:800,cursor:reportText.trim()?"pointer":"not-allowed"}},"Open Support Email")
          )
        ) : null
@@ -42806,7 +42805,7 @@ HELP_EXPLAIN["How to restore your account"] = {
             e("h1",{style:{fontSize:34,lineHeight:1.15,fontWeight:400,letterSpacing:-.6,margin:"0 0 24px 2px",color:"var(--help-heading)",overflowWrap:"anywhere"}},e("span",null,"Hi, "),e("span",{translate:"no",style:{unicodeBidi:"isolate",direction:"ltr"}},"@"+String((helpUser&&(helpUser.username||helpUser.name))||"there").replace(/^@/,"").replace(/\s+/g,"")),e("br"),e("span",{style:{color:"#6B6B6B"}},"What can we help you find today?")),
             e("div",{style:{position:"relative",width:"100%",maxWidth:365}},
               e("span",{style:{position:"absolute",left:18,top:13,pointerEvents:"none",display:"flex",alignItems:"center",color:"var(--help-hero-search)"}},icon("M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z","var(--help-hero-search)",22)),
-              e("input",{id:"post-help-search",type:"search",value:search,onChange:function(ev){setSearch(ev.target.value);},onFocus:SHhelp.bind(search).onFocus,onBlur:SHhelp.bind(search).onBlur,onKeyDown:SHhelp.bind(search).onKeyDown,"aria-label":"Search help articles",placeholder:"Search for help articles...",style:{width:"100%",height:48,border:0,borderRadius:0,padding:"0 18px 0 52px",background:"var(--help-hero-input-bg)",color:"var(--help-hero-input-text)",fontSize:16,fontWeight:400,letterSpacing:0,outline:"none",boxSizing:"border-box"},className:"post-help-hero-search"}),
+              e("input",{id:"post-help-search",type:"search",value:search,onChange:function(ev){setSearch(ev.target.value);},onFocus:SHhelp.bind(search).onFocus,onBlur:SHhelp.bind(search).onBlur,onKeyDown:SHhelp.bind(search).onKeyDown,"aria-label":"Search help articles",placeholder:"Search for help articles...",style:{width:"100%",height:48,border:0,borderRadius:12,padding:"0 18px 0 52px",background:"var(--help-hero-input-bg)",color:"var(--help-hero-input-text)",fontSize:16,fontWeight:400,letterSpacing:0,outline:"none",boxSizing:"border-box"},className:"post-help-hero-search"}),
               SHhelp.render(search,function(w){setSearch(w);},{tone:"light"})
             )
           )
@@ -43584,10 +43583,9 @@ function SettingsLanguageDrawer({ open, onClose, options, selected, onSelect, ti
    const toggleNotifTags = toggleNotif("tags", setNotifTags);
   const inputStyle = {
     width: "100%",
-    padding: "10px 0",
-    borderRadius: 0,
-    border: "none",
-    borderBottom: "1px solid var(--border)",
+    padding: "10px 12px",
+    borderRadius: 12,
+    border: "1px solid var(--border)",
     fontSize: 15,
     outline: "none",
     background: "transparent",
@@ -43689,7 +43687,7 @@ function SettingsLanguageDrawer({ open, onClose, options, selected, onSelect, ti
       h("div", { style: { maxWidth: 600, margin: "0 auto" } },
         subHeader(title, onClose),
         subtitle && h("div", { style: { fontSize: 14, color: "var(--muted)", lineHeight: 1.6, margin: "-12px 0 16px" } }, subtitle),
-        h("label", { style: { display: "flex", alignItems: "center", gap: 14, height: 48, padding: "0 16px", background: "var(--input-bg)", borderRadius: 0, boxSizing: "border-box", cursor: "text", margin: "0 -16px 8px", width: "calc(100% + 32px)" } },
+        h("label", { style: { display: "flex", alignItems: "center", gap: 14, height: 48, padding: "0 16px", background: "var(--input-bg)", borderRadius: 12, boxSizing: "border-box", cursor: "text", margin: "0 -16px 8px", width: "calc(100% + 32px)" } },
           h("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", stroke: "var(--muted)", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", style: { flexShrink: 0 }, shapeRendering: "geometricPrecision" }, h("circle", { cx: 11, cy: 11, r: 7.5 }), h("line", { x1: 16.5, y1: 16.5, x2: 21, y2: 21 })),
           h("input", { type: "text", value: query, onChange: ev => setQuery(ev.target.value), ...(hist ? hist.bind(query) : {}), placeholder: "Search", autoComplete: "off", autoCapitalize: "none", spellCheck: false, "aria-label": showDial ? "Search country or code" : (places ? "Search city or country" : "Search country"), style: { flex: 1, minWidth: 0, height: "100%", border: "none", outline: "none", background: "transparent", color: "var(--text)", fontSize: 17, fontFamily: "inherit", padding: 0 } })
         ),
@@ -43991,7 +43989,7 @@ function SettingsLanguageDrawer({ open, onClose, options, selected, onSelect, ti
             onFocus: e => { e.target.style.borderBottomColor = "var(--text)"; },
             onBlur: e => { e.target.style.borderBottomColor = "var(--border, rgba(128,128,128,.45))"; },
             ref: el => { if (el) { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; } },
-            style: { display: "block", width: "100%", boxSizing: "border-box", minHeight: 0, overflow: "hidden", resize: "none", padding: "8px 0", fontSize: 16, lineHeight: 1.5, fontFamily: "inherit", color: "var(--text)", background: "transparent", border: "none", borderBottom: "2px solid var(--border, rgba(128,128,128,.45))", borderRadius: 0, outline: "none", WebkitAppearance: "none", transition: "border-color .15s" } }),
+            style: { display: "block", width: "100%", boxSizing: "border-box", minHeight: 0, overflow: "hidden", resize: "none", padding: "8px 12px", fontSize: 16, lineHeight: 1.5, fontFamily: "inherit", color: "var(--text)", background: "var(--input-bg)", border: "1px solid var(--border)", borderRadius: 12, outline: "none", WebkitAppearance: "none", transition: "border-color .15s" } }),
           h("div", { style: { textAlign: "right", fontSize: 12, fontWeight: 600, color: daReasonText.length > 450 ? COLORS.red : "var(--muted)", marginTop: 6 } }, daReasonText.length + "/500")));
       footer = h(React.Fragment, null, _continueBtn(() => setDaStep("review")), _cancelBtn);
     } else if (daStep === "review") {
@@ -44017,7 +44015,7 @@ function SettingsLanguageDrawer({ open, onClose, options, selected, onSelect, ti
           h("input", { type: daShowPw ? "text" : "password", autoComplete: "current-password", autoFocus: true, value: delPw, placeholder: "Password",
             onChange: e => { setDelPw(e.target.value); if (daErr) setDaErr(""); },
             onKeyDown: e => { if (e.key === "Enter") _daSubmit(); },
-            style: { width: "100%", boxSizing: "border-box", height: 56, padding: "0 56px 0 20px", fontSize: 16, fontFamily: "inherit", color: "var(--text)", background: "transparent", border: "1.5px solid " + (daErr ? COLORS.red : "var(--muted)"), borderRadius: 18, outline: "none" } }),
+            style: { width: "100%", boxSizing: "border-box", height: 56, padding: "0 56px 0 20px", fontSize: 16, fontFamily: "inherit", color: "var(--text)", background: "transparent", border: "1.5px solid " + (daErr ? COLORS.red : "var(--muted)"), borderRadius: 12, outline: "none" } }),
           h("button", { type: "button", onClick: () => setDaShowPw(s => !s), tabIndex: -1, "aria-label": daShowPw ? "Hide password" : "Show password", style: { position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", width: 42, height: 42, background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: daShowPw ? "var(--text)" : "var(--muted)", padding: 0 } }, daShowPw
             ? h("svg", { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }, h("path", { d: "M2 12s3.64-7 10-7 10 7 10 7-3.64 7-10 7S2 12 2 12z" }), h("circle", { cx: 12, cy: 12, r: 3 }))
             : h("svg", { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }, h("path", { d: "M9.88 9.88a3 3 0 1 0 4.24 4.24" }), h("path", { d: "M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" }), h("path", { d: "M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" }), h("line", { x1: 2, y1: 2, x2: 22, y2: 22 })))),
@@ -44784,7 +44782,7 @@ if (subScreen === 'report-content') {
           onBlur: e => { e.target.style.borderBottomColor = "var(--border)"; },
           placeholder: "@username of the person you're reporting",
           autoCapitalize: "none", autoCorrect: "off", spellCheck: false, maxLength: 60,
-          style:{width:"100%",padding:"12px 0 10px",border:"none",borderBottom:"2px solid var(--border)",borderRadius:0,fontSize:16,outline:"none",background:"transparent",color:"var(--text)",boxSizing:"border-box",marginBottom:34,fontFamily:"inherit",WebkitAppearance:"none",transition:"border-color 0.15s"}
+          style:{width:"100%",padding: "12px 12px 10px",border: "1px solid var(--border)",borderRadius:12,fontSize:16,outline:"none",background: "var(--input-bg)",color:"var(--text)",boxSizing:"border-box",marginBottom:34,fontFamily:"inherit",WebkitAppearance:"none",transition:"border-color 0.15s"}
         }),
         React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:2}},
           React.createElement("div",{style:{fontSize:12,fontWeight:800,color:"var(--muted)",textTransform:"uppercase",letterSpacing:1}}, "Description"),
@@ -44799,7 +44797,7 @@ if (subScreen === 'report-content') {
           rows: 1,
           ref: el => { if (el) { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; } },
           onInput: e => { e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + "px"; },
-          style:{overflow:"hidden",minHeight:0,width:"100%",padding:"12px 0 10px",border:"none",borderBottom:`2px solid ${reportText.length>450?"#e53935":"var(--border)"}`,borderRadius:0,fontSize:16,outline:"none",background:"transparent",color:"var(--text)",boxSizing:"border-box",resize:"none",fontFamily:"inherit",lineHeight:1.6,WebkitAppearance:"none",transition:"border-color 0.15s"}
+          style:{overflow:"hidden",minHeight:0,width:"100%",padding: "12px 12px 10px",border:"none",borderBottom:`2px solid ${reportText.length>450?"#e53935":"var(--border)"}`,borderRadius:12,fontSize:16,outline:"none",background: "var(--input-bg)",color:"var(--text)",boxSizing:"border-box",resize:"none",fontFamily:"inherit",lineHeight:1.6,WebkitAppearance:"none",transition:"border-color 0.15s"}
         })
       ),
       React.createElement("div",{style:{padding:"12px 0 8px"}},
@@ -46272,7 +46270,7 @@ let _notifCache = null;
     ),
     // ── Search (same design as Friends tab) ──
     React.createElement("div",{style:{padding:"12px 16px 8px"},onClick:e=>e.stopPropagation()},
-      React.createElement("label",{style:{display:"flex",alignItems:"center",gap:14,height:48,padding:"0 16px",background:"var(--input-bg)",borderRadius:0,boxSizing:"border-box",cursor:"text"}},
+      React.createElement("label",{style:{display:"flex",alignItems:"center",gap:14,height:48,padding:"0 16px",background:"var(--input-bg)",borderRadius:12,boxSizing:"border-box",cursor:"text"}},
         React.createElement("svg",{width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"var(--muted)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round",style:{flexShrink:0},shapeRendering:"geometricPrecision"},React.createElement("circle",{cx:11,cy:11,r:7.5}),React.createElement("line",{x1:16.5,y1:16.5,x2:21,y2:21})),
         React.createElement("input",{ref:searchInputRef,type:"text",value:searchQuery,onChange:function(e){setSearchQuery(e.target.value);},onFocus:SHnotif.bind(searchQuery).onFocus,onBlur:SHnotif.bind(searchQuery).onBlur,onKeyDown:SHnotif.bind(searchQuery).onKeyDown,placeholder:"Search",autoComplete:"off",autoCapitalize:"none",spellCheck:false,"aria-label":"Search notifications",style:{flex:1,minWidth:0,height:"100%",border:"none",outline:"none",background:"transparent",color:"var(--text)",fontSize:17,fontFamily:"inherit",padding:0}}),
         searchQuery&&React.createElement("button",{type:"button",onClick:function(e){e.preventDefault();setSearchQuery("");},"aria-label":"Clear search",style:{border:0,background:"none",color:"var(--muted)",cursor:"pointer",padding:0,display:"flex",alignItems:"center",flexShrink:0}},React.createElement("svg",{width:18,height:18,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2.2,strokeLinecap:"round"},React.createElement("line",{x1:6,y1:6,x2:18,y2:18}),React.createElement("line",{x1:18,y1:6,x2:6,y2:18})))
@@ -46633,7 +46631,7 @@ function FindFriendsScreen({ user, token, showToast, onBack, onboarding, onViewP
     if (flow === "otp") return shell([backRow(() => { setFlow("phone"); setOtp(""); }), h1("Check your phone"),
       e("div", { style: { fontSize: 17, lineHeight: "24px", color: "var(--text)" } }, "We sent a 6-digit code to " + maskedPhone + " to verify."),
       e("div", { style: { position: "relative", marginTop: 28 } },
-        e("div", { style: { display: "flex", gap: 10 } }, [0, 1, 2, 3, 4, 5].map(i => e("div", { key: i, style: { flex: 1, height: 76, borderRadius: 14, background: "var(--border)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, fontWeight: 700, color: "var(--text)", outline: otp.length === i ? "2px solid var(--text)" : "none" } }, otp[i] || ""))),
+        e("div", { style: { display: "flex", gap: 10 } }, [0, 1, 2, 3, 4, 5].map(i => e("div", { key: i, style: { flex: 1, height: 76, borderRadius: 12, background: "var(--border)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, fontWeight: 700, color: "var(--text)", outline: otp.length === i ? "2px solid var(--text)" : "none" } }, otp[i] || ""))),
         e("input", { ref: otpRef, type: "tel", inputMode: "numeric", autoComplete: "one-time-code", maxLength: 6, value: otp, "aria-label": "Verification code",
           onChange: ev => setOtp(ev.target.value.replace(/\D/g, "").slice(0, 6)),
           style: { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0, fontSize: 16 } })),
@@ -47922,7 +47920,7 @@ function MusicPickerModalRC({ onClose, onSelect, videoSrc, isPhoto, posterSrc, p
         React.createElement('div',{style:{width:36,height:3,borderRadius:99,background:'#FACC15'}})
       ),
       React.createElement('div',{style:{display:'flex',alignItems:'center',gap:10,padding:'0 16px 10px',flexShrink:0}},
-        React.createElement('div',{style:{flex:1,minWidth:0,display:'flex',alignItems:'center',background:'#2c3139',border:'1px solid rgba(255,255,255,0.04)',borderRadius:10,padding:'8px 12px',gap:9,height:42,boxSizing:'border-box'}},
+        React.createElement('div',{style:{flex:1,minWidth:0,display:'flex',alignItems:'center',background:'#2c3139',border:'1px solid rgba(255,255,255,0.04)',borderRadius:12,padding:'8px 12px',gap:9,height:42,boxSizing:'border-box'}},
           React.createElement('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'#b8bec8',strokeWidth:1.8,style:{flexShrink:0}},
             React.createElement("path",{d:"M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"})),
           React.createElement('input',{type:'text',placeholder:'Search...',value:query,
@@ -47939,7 +47937,7 @@ function MusicPickerModalRC({ onClose, onSelect, videoSrc, isPhoto, posterSrc, p
             setSelectedSong({trackId:'local-'+Date.now(),trackName:title,artistName:'',artworkUrl100:'',previewUrl:localUrl,trackTimeMillis:0});
           };
           input.click();
-        },style:{height:42,padding:'0 13px',border:'none',borderRadius:10,background:'#343a44',color:'#fff',fontSize:14,fontWeight:700,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:6,flexShrink:0}},
+        },style:{height:42,padding:'0 13px',border:'none',borderRadius:12,background:'#343a44',color:'#fff',fontSize:14,fontWeight:700,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:6,flexShrink:0}},
           React.createElement(PostMusicIcon, { size: 17, color: '#fff' }),
           'Import')
       ),
@@ -53055,7 +53053,7 @@ reelCover && React.createElement("img", { key: "share-cover", src: reelCover, al
       panel = React.createElement("div", { style: { padding: "14px 14px 16px", display: "flex", flexDirection: "column", gap: 14 } },
         React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 10 } },
           React.createElement("input", { type: "text", className: "reel-text-input", "data-light": _lightInput ? "1" : "0", value: textDraft, onChange: e => setTextDraft(e.target.value), onKeyDown: e => { if (e.key === "Enter" && textDraft.trim()) { e.preventDefault(); addTextOverlay(); } }, placeholder: "Type text to overlay…", maxLength: 60, autoFocus: true, enterKeyHint: "done", autoComplete: "off", spellCheck: false,
-            style: { flex: 1, minWidth: 0, height: 46, boxSizing: "border-box", background: _lightInput ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.10)", border: _lightInput ? "1.5px solid #fff" : "1.5px solid rgba(255,255,255,0.22)", borderRadius: 999, padding: "0 18px", color: selectedTextColor, caretColor: "#0D9FF3", fontSize: 16, fontWeight: 500, letterSpacing: 0.1, outline: "none", textShadow: "none", WebkitAppearance: "none", appearance: "none", transition: "background 0.15s, border-color 0.15s" } }),
+            style: { flex: 1, minWidth: 0, height: 46, boxSizing: "border-box", background: _lightInput ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.10)", border: _lightInput ? "1.5px solid #fff" : "1.5px solid rgba(255,255,255,0.22)", borderRadius: 12, padding: "0 18px", color: selectedTextColor, caretColor: "#0D9FF3", fontSize: 16, fontWeight: 500, letterSpacing: 0.1, outline: "none", textShadow: "none", WebkitAppearance: "none", appearance: "none", transition: "background 0.15s, border-color 0.15s" } }),
           React.createElement("button", { onClick: addTextOverlay, disabled: !_hasDraft, "aria-label": "Add text",
             style: { height: 46, minWidth: 74, padding: "0 22px", boxSizing: "border-box", background: _hasDraft ? "#0D9FF3" : "rgba(255,255,255,0.14)", border: "none", borderRadius: 999, color: _hasDraft ? "#fff" : "rgba(255,255,255,0.5)", fontWeight: 700, fontSize: 15, cursor: _hasDraft ? "pointer" : "default", WebkitTapHighlightColor: "transparent", transition: "background 0.15s, color 0.15s" } }, "Add")
         ),
@@ -53111,14 +53109,14 @@ reelCover && React.createElement("img", { key: "share-cover", src: reelCover, al
         React.createElement("div", { style: { color: "rgba(255,255,255,0.6)", fontSize: 12 } }, "Add text caption overlay"),
         React.createElement("div", { style: { display: "flex", gap: 8 } },
           React.createElement("input", { type: "text", value: textDraft, onChange: e => setTextDraft(e.target.value), placeholder: "Caption…", maxLength: 80,
-            style: { flex: 1, background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 10, padding: "9px 12px", color: "#fff", fontSize: 14, outline: "none" } }),
+            style: { flex: 1, background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 12, padding: "9px 12px", color: "#fff", fontSize: 14, outline: "none" } }),
           React.createElement("button", { onClick: () => { addTextOverlay(); setEditTool(null); }, disabled: !textDraft.trim(),
             style: { background: "#fff", border: "none", borderRadius: 10, padding: "9px 16px", color: "#111", fontWeight: 700, fontSize: 13, cursor: "pointer", opacity: textDraft.trim() ? 1 : 0.4 } }, "Add")
         )
       );
     } else if (editTool === "Stickers") {
       panel = React.createElement("div", { style: { padding: "10px 16px", display: "flex", flexDirection: "column", gap: 8 } },
-        React.createElement("div", { style: { display: "flex", alignItems: "center", background: "rgba(255,255,255,0.12)", borderRadius: 20, padding: "8px 14px", gap: 8, marginBottom: 2 } },
+        React.createElement("div", { style: { display: "flex", alignItems: "center", background: "rgba(255,255,255,0.12)", borderRadius: 12, padding: "8px 14px", gap: 8, marginBottom: 2 } },
           React.createElement("svg",{width:16,height:16,viewBox:"0 0 24 24",fill:"none",stroke:"rgba(255,255,255,0.5)",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round"},React.createElement("path",{d:"M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"})),
           React.createElement("input", { value: reelStickerQuery, onChange: e => setReelStickerQuery(e.target.value), ...SHStk.bind(reelStickerQuery), placeholder: "Search stickers...",
             style: { flex: 1, minWidth: 0, background: "none", border: "none", outline: "none", fontSize: 14, color: "#fff", fontFamily: "inherit", padding: 0 } })
@@ -53525,7 +53523,7 @@ reelCover && React.createElement("img", { key: "share-cover", src: reelCover, al
                     React.createElement("input", {
                       type: "text", value: textDraft, onChange: function(e) { setTextDraft(e.target.value); },
                       placeholder: "Type text…", maxLength: 80, autoFocus: true,
-                      style: { flex: 1, background: "rgba(255,255,255,0.18)", border: "1.5px solid #0D9FF3", borderRadius: 10, padding: "9px 12px", color: "#fff", fontSize: 14, fontWeight: 300, outline: "none" },
+                      style: { flex: 1, background: "rgba(255,255,255,0.18)", border: "1.5px solid #0D9FF3", borderRadius: 12, padding: "9px 12px", color: "#fff", fontSize: 14, fontWeight: 300, outline: "none" },
                       onKeyDown: function(e) {
                         if (e.key === "Enter" && textDraft.trim()) {
                           if (editingOverlayId) { setTextOverlays(function(prev){ return prev.map(function(x){ return x.id===editingOverlayId ? {...x, text: textDraft.trim()} : x; }); }); setEditingOverlayId(null); }
@@ -53746,7 +53744,7 @@ reelCover && React.createElement("img", { key: "share-cover", src: reelCover, al
               })
             ),
             React.createElement("div", { style: { padding: "2px 16px 8px", flexShrink: 0 } },
-              React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.12)", borderRadius: 20, padding: "8px 14px" } },
+              React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.12)", borderRadius: 12, padding: "8px 14px" } },
                 React.createElement("svg", { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "rgba(255,255,255,0.6)", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, style: { flexShrink: 0 } }, React.createElement("path", { d: "M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" })),
                 React.createElement("input", { value: searchValue, onChange: e => setSearchValue(e.target.value), ...SHcur.bind(searchValue), placeholder: isGif ? "Search GIFs..." : "Search emoji...", autoComplete: "off", autoCapitalize: "none", spellCheck: false, style: { flex: 1, minWidth: 0, background: "none", border: "none", outline: "none", fontSize: 14, color: "#fff", fontFamily: "inherit", padding: 0 } })
               )
@@ -58549,7 +58547,7 @@ function ReelsTab({ token, user, showToast, onViewProfile, profileOpen, onViewAc
             value: commentText,
             onChange: function(e) { setCommentText(e.target.value); pbTyping.ping(e.target.value); },
             placeholder: replyingTo ? ("Reply to @" + ((replyingTo.user_handle || replyingTo.user_name || "User").replace(/^@/, "")) + "...") : ("Comment" + (user && (user.username || user.handle || user.name) ? " us " + String(user.username || user.handle || user.user_name || user.name).replace(/^@/, "") : "")),
-            style: { width: "100%", boxSizing: "border-box", display: "block", background: "var(--rs-surface)", border: "none", borderRadius: 10, padding: "11px 52px 11px 14px", color: "var(--rs-text)", fontSize: 14, lineHeight: "20px", outline: "none", minWidth: 0, resize: "none", overflowY: "hidden", scrollbarWidth: "none", msOverflowStyle: "none", fontFamily: "inherit", whiteSpace: "pre-wrap", wordBreak: "break-word" }
+            style: { width: "100%", boxSizing: "border-box", display: "block", background: "var(--rs-surface)", border: "none", borderRadius: 12, padding: "11px 52px 11px 14px", color: "var(--rs-text)", fontSize: 14, lineHeight: "20px", outline: "none", minWidth: 0, resize: "none", overflowY: "hidden", scrollbarWidth: "none", msOverflowStyle: "none", fontFamily: "inherit", whiteSpace: "pre-wrap", wordBreak: "break-word" }
           }),
           // GIF button — under the comment box, right side
           React.createElement("div", { style: { position: "absolute", right: 6, bottom: 4, display: "flex" } }, React.createElement("button", {
@@ -58717,7 +58715,7 @@ function ReelsTab({ token, user, showToast, onViewProfile, profileOpen, onViewAc
       React.createElement("button", { type: "button", "aria-label": "Create reel", onClick: function() { setShowCamera(true); }, style: { width: 44, height: 44, padding: 0, border: "none", borderRadius: "50%", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", pointerEvents: "auto" } },
         React.createElement("svg", { width: 30, height: 30, viewBox: "0 0 24 24", fill: "none", stroke: "#fff", strokeWidth: "1.8", strokeLinecap: "round" }, React.createElement("line", { x1: "12", y1: "5", x2: "12", y2: "19" }), React.createElement("line", { x1: "5", y1: "12", x2: "19", y2: "12" }))), reelsMenuBtn(true)),
     seedMode && React.createElement("div", { style: { position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 200, height: "calc(64px + env(safe-area-inset-bottom, 0px))", paddingBottom: "env(safe-area-inset-bottom, 0px)", background: "#000", boxSizing: "border-box", display: "flex", alignItems: "center", padding: "0 12px env(safe-area-inset-bottom, 0px)" } },
-      React.createElement("button", { type: "button", "aria-label": "Add comment", onClick: function() { var cur = reels[Math.min(activeIdx, reels.length - 1)]; if (cur && cur.id) openComments(cur.id); }, className: "disc-addcomment", "data-pill-keep": "1", style: { flex: 1, height: 44, border: "none", borderRadius: 999, background: "#262628", color: "rgba(255,255,255,0.78)", fontSize: 17, fontWeight: 400, textTransform: "none", letterSpacing: "normal", textAlign: "left", padding: "0 20px", cursor: "pointer", fontFamily: "inherit" } }, "Comment" + (user && (user.username || user.handle || user.name) ? " us " + String(user.username || user.handle || user.user_name || user.name).replace(/^@/, "") : ""))),
+      React.createElement("button", { type: "button", "aria-label": "Add comment", onClick: function() { var cur = reels[Math.min(activeIdx, reels.length - 1)]; if (cur && cur.id) openComments(cur.id); }, className: "disc-addcomment", "data-pill-keep": "1", style: { flex: 1, height: 44, border: "none", borderRadius: 12, background: "#262628", color: "rgba(255,255,255,0.78)", fontSize: 17, fontWeight: 400, textTransform: "none", letterSpacing: "normal", textAlign: "left", padding: "0 20px", cursor: "pointer", fontFamily: "inherit" } }, "Comment" + (user && (user.username || user.handle || user.name) ? " us " + String(user.username || user.handle || user.user_name || user.name).replace(/^@/, "") : ""))),
     React.createElement("div", { style: { position: "fixed", top: 0, left: 0, right: 0, zIndex: 200, height: 52, background: "transparent", display: seedMode ? "none" : "flex", alignItems: "center", justifyContent: "flex-end", paddingLeft: 16, paddingRight: 4, pointerEvents: hdrMini ? "none" : "auto" } },
       forYouTitle("main", hdrMini),
       React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 2 } },
@@ -58742,7 +58740,7 @@ function ReelsTab({ token, user, showToast, onViewProfile, profileOpen, onViewAc
             React.createElement("button", { type: "button", "aria-label": "Back", onClick: function() { setSearchBarOpen(false); setSearchQuery(""); setSearchReels([]); setSearchUsers([]); setSearchHashtags([]); }, style: { width: 44, height: 44, padding: 0, border: "none", borderRadius: "50%", background: "transparent", color: "var(--text)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0, WebkitTapHighlightColor: "transparent" } },
               React.createElement(BackArrowIcon, { size: 24 })),
             React.createElement("div", { style: { flex: 1, minWidth: 0, marginLeft: 4 } },
-        React.createElement("label", { style: { display: "flex", alignItems: "center", gap: 14, height: 48, padding: "0 16px", background: "var(--input-bg)", borderRadius: 0, boxSizing: "border-box", cursor: "text" } },
+        React.createElement("label", { style: { display: "flex", alignItems: "center", gap: 14, height: 48, padding: "0 16px", background: "var(--input-bg)", borderRadius: 12, boxSizing: "border-box", cursor: "text" } },
           React.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", stroke: "var(--muted)", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", style: { flexShrink: 0 }, shapeRendering: "geometricPrecision", "aria-hidden": true }, React.createElement("circle", { cx: 11, cy: 11, r: 7.5 }), React.createElement("line", { x1: 16.5, y1: 16.5, x2: 21, y2: 21 })),
           React.createElement("input", { type: "text", autoFocus: true, value: searchQuery, onChange: function(e) { setSearchQuery(e.target.value); }, ...SH.bind(searchQuery, { onFocus: function() { setSearchInputFocused(true); }, onBlur: function() { setSearchInputFocused(false); } }), placeholder: "Search", style: { flex: 1, minWidth: 0, height: "100%", border: "none", outline: "none", background: "transparent", color: "var(--text)", fontSize: 17, fontFamily: "inherit", padding: 0 } }),
           searchQuery ? React.createElement("button", { type: "button", "aria-label": "Clear search", onClick: function(ev) { ev.preventDefault(); setSearchQuery(""); }, style: { border: 0, background: "none", color: "var(--muted)", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", flexShrink: 0 } },
@@ -58911,7 +58909,7 @@ function ReelsTab({ token, user, showToast, onViewProfile, profileOpen, onViewAc
         React.createElement("button", { type: "button", "aria-label": "Create reel", onClick: function() { setShowCamera(true); }, style: { width: 44, height: 44, padding: 0, border: "none", borderRadius: "50%", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", pointerEvents: "auto" } },
           React.createElement("svg", { width: 30, height: 30, viewBox: "0 0 24 24", fill: "none", stroke: "#fff", strokeWidth: "1.8", strokeLinecap: "round" }, React.createElement("line", { x1: "12", y1: "5", x2: "12", y2: "19" }), React.createElement("line", { x1: "5", y1: "12", x2: "19", y2: "12" }))), reelsMenuBtn(true)),
       !showComments && React.createElement("div", { style: { position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 492, height: "calc(64px + env(safe-area-inset-bottom, 0px))", paddingBottom: "env(safe-area-inset-bottom, 0px)", background: "#000", boxSizing: "border-box", display: "flex", alignItems: "center", padding: "0 12px env(safe-area-inset-bottom, 0px)" } },
-        React.createElement("button", { type: "button", "aria-label": "Add comment", onClick: function() { var cur = gridViewerActiveReel; if (cur && cur.id) openComments(cur.id); }, className: "disc-addcomment", "data-pill-keep": "1", style: { flex: 1, height: 44, border: "none", borderRadius: 999, background: "#262628", color: "rgba(255,255,255,0.78)", fontSize: 17, fontWeight: 400, textTransform: "none", letterSpacing: "normal", textAlign: "left", padding: "0 20px", cursor: "pointer", fontFamily: "inherit" } }, "Comment" + (user && (user.username || user.handle || user.name) ? " us " + String(user.username || user.handle || user.user_name || user.name).replace(/^@/, "") : "")))),
+        React.createElement("button", { type: "button", "aria-label": "Add comment", onClick: function() { var cur = gridViewerActiveReel; if (cur && cur.id) openComments(cur.id); }, className: "disc-addcomment", "data-pill-keep": "1", style: { flex: 1, height: 44, border: "none", borderRadius: 12, background: "#262628", color: "rgba(255,255,255,0.78)", fontSize: 17, fontWeight: 400, textTransform: "none", letterSpacing: "normal", textAlign: "left", padding: "0 20px", cursor: "pointer", fontFamily: "inherit" } }, "Comment" + (user && (user.username || user.handle || user.name) ? " us " + String(user.username || user.handle || user.user_name || user.name).replace(/^@/, "") : "")))),
 
     showUpload && React.createElement(ReelUploadModal, { token: token, user: user, showToast: reelToast, onClose: function() { setShowUpload(false); }, onUploaded: function(r) { setReels(function(prev) { return [r].concat(prev); }); setActiveIdx(0); setShowUpload(false); } }),
     showCamera && React.createElement(ReelCameraModal, { token: token, user: user, showToast: reelToast, initialReel: remixSource, initialDraft: draftToEdit, onClose: closeCamera, onOpenGallery: function() { closeCamera(); setShowUpload(true); }, onUploaded: function(r) { setReels(function(prev) { return [r].concat(prev); }); setActiveIdx(0); closeCamera(); } }),
