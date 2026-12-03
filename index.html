@@ -15845,6 +15845,17 @@ window.pbArticleBgCss = function (post) {
     return STORY_BGS[b];
   } catch (e) { return null; }
 };
+// Feed preview: at least 65 words, ending on a full stop. Without a nearby full stop, cut at 65 words.
+function pbArticlePreview(text) {
+  var words = /\S+/g, m, count = 0, end = 0;
+  while (count < 65 && (m = words.exec(text))) { count += 1; end = words.lastIndex; }
+  if (count < 65) return text;
+  var stop = /[.!?\u0964\u06D4\u3002]["'\u201D\u2019)\]]*(?=\s|$)|\u3002/g;
+  stop.lastIndex = Math.max(0, end - 4);
+  while ((m = stop.exec(text)) && stop.lastIndex < end) {}
+  if (m && (text.slice(end, stop.lastIndex).match(/\S+/g) || []).length <= 40) return text.slice(0, stop.lastIndex);
+  return text.slice(0, end);
+}
 window.pbArtInner = function (css) {
   var kids = Array.prototype.slice.call(arguments, 1);
   return css ? React.createElement.apply(React, ["div", { style: { width: "100%" } }].concat(kids)) : React.createElement.apply(React, [React.Fragment, null].concat(kids));
@@ -22468,17 +22479,8 @@ function BentoPostCard({
       let visibleText = articleText;
       let hasMore = false;
       if (Number.isFinite(requestedLimit) && requestedLimit > 0) {
-        const wordPattern = /\S+/g;
-        let wordCount = 0;
-        let lastWordEnd = 0;
-        let wordMatch;
-        const limit = Math.floor(requestedLimit);
-        while ((wordMatch = wordPattern.exec(articleText)) && wordCount < limit) {
-          wordCount += 1;
-          lastWordEnd = wordPattern.lastIndex;
-        }
-        hasMore = wordCount === limit && /\S/.test(articleText.slice(lastWordEnd));
-        if (hasMore) visibleText = articleText.slice(0, lastWordEnd);
+        visibleText = pbArticlePreview(articleText);
+        hasMore = visibleText.length < articleText.trimEnd().length;
       }
       const openArticle = contentPreviewWords && onOpenPost ? () => onOpenPost(post) : undefined;
       // Article with a song: tapping the text flips the global feed speaker (same as the speaker on photos/videos).
@@ -22511,10 +22513,10 @@ function BentoPostCard({
         onClick: artTap,
         onKeyDown: textTap ? event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); textTap(event); } } : undefined,
         tabIndex: textTap ? 0 : undefined,
-        style: Object.assign({ padding: showThoughtMeta ? "0 14px 4px" : "0 14px 10px", whiteSpace: "pre-wrap", cursor: textTap ? "pointer" : "auto", WebkitTapHighlightColor: "transparent" }, PB_TEXT, artBgCss ? { margin: 0, padding: artTags.length ? "56px 22px 60px" : "56px 22px", borderRadius: 0, width: "100%", background: artBgCss, color: "#fff", textAlign: "center", fontWeight: 300, fontSize: 20, lineHeight: 1.35, minHeight: 220, display: "flex", flexDirection: "column", justifyContent: "center", boxSizing: "border-box" } : null)
+        style: Object.assign({ padding: showThoughtMeta ? "0 14px 4px" : "0 14px 10px", whiteSpace: "pre-wrap", cursor: textTap ? "pointer" : "auto", WebkitTapHighlightColor: "transparent" }, PB_TEXT, artBgCss ? { margin: 0, padding: artTags.length ? "56px 22px 96px" : "56px 22px 60px", borderRadius: 0, width: "100%", background: artBgCss, color: "#fff", textAlign: "center", fontWeight: 300, fontSize: 20, lineHeight: 1.35, minHeight: 220, display: "flex", flexDirection: "column", justifyContent: "center", boxSizing: "border-box" } : null)
       },
         window.pbArtInner(artBgCss, renderContent(visibleText, handle => onTagInPost && onTagInPost(handle), tag => {}),
-        hasMore && onOpenPost && React.createElement("span", { onClick: event => { event.stopPropagation(); onOpenPost(post); }, style: { color: COLORS.blue, fontWeight: 700, fontSize: "inherit", lineHeight: "inherit", fontFamily: "inherit", letterSpacing: "inherit", textTransform: "lowercase", whiteSpace: "nowrap", marginLeft: 4, cursor: "pointer" } }, "show more"))
+        !artBgCss && hasMore && onOpenPost && React.createElement("span", { onClick: event => { event.stopPropagation(); onOpenPost(post); }, style: { color: COLORS.blue, fontWeight: 700, fontSize: "inherit", lineHeight: "inherit", fontFamily: "inherit", letterSpacing: "inherit", textTransform: "lowercase", whiteSpace: "nowrap", marginLeft: 4, cursor: "pointer" } }, "show more"))
       );
       const artMedia = !artBgCss ? artBlock : React.createElement("div", { style: { position: "relative", margin: edgeToEdge ? "0 -16px 8px" : "0 0 8px" } },
         artBlock,
@@ -22522,12 +22524,18 @@ function BentoPostCard({
         artTags.length ? React.createElement("button", {
           type: "button", "data-tagged-people-trigger": "1", "aria-label": "View tagged people (" + artTags.length + ")", title: "Tagged people",
           onClick: e => { e.preventDefault(); e.stopPropagation(); setShowTaggedPeople(value => !value); },
-          style: { position: "absolute", left: 14, bottom: 14, zIndex: 7, width: 30, height: 30, borderRadius: "50%", border: "none", background: "#000", boxShadow: "0 2px 6px rgba(0,0,0,.3)", padding: 0, cursor: "pointer", WebkitTapHighlightColor: "transparent" }
+          style: { position: "absolute", left: 14, bottom: 48, zIndex: 7, width: 30, height: 30, borderRadius: "50%", border: "none", background: "#000", boxShadow: "0 2px 6px rgba(0,0,0,.3)", padding: 0, cursor: "pointer", WebkitTapHighlightColor: "transparent" }
         }, React.createElement("svg", { width: 30, height: 30, viewBox: "0 0 100 100", "aria-hidden": "true", style: { display: "block" } }, React.createElement("circle", { cx: 50, cy: 50, r: 50, fill: "#000" }), React.createElement("g", { transform: "translate(50 50) scale(0.66) translate(-50 -50)" }, React.createElement("path", { d: "M21.2 72C21.2 58 33 52 41 51.5H59C67 52 78.8 58 78.8 72V75Q78.8 81 72.8 81H27.2Q21.2 81 21.2 75Z", fill: "#fff" }), React.createElement("circle", { cx: 50, cy: 35.4, r: 20.5, fill: "#000" }), React.createElement("circle", { cx: 50, cy: 35.4, r: 16.6, fill: "#fff" })))) : null,
-        artTags.length ? React.createElement(PostCommonFriends, { post, user, token, followingIds, onViewProfile, left: 16 }) : null,
-        artTags.length && showTagLabels ? React.createElement("div", { "data-tag-labels": "1", className: "no-scrollbar", style: { position: "absolute", left: 14, top: 14, bottom: 90, width: "calc(100% - 28px)", zIndex: 8, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, overflowY: "auto", pointerEvents: "none" } },
-          artTags.map(h => React.createElement("span", { key: h, role: "button", onClick: e => { e.stopPropagation(); setShowTagLabels(false); const t = (_taggedList || []).find(x => x && String(x.handle || x.username || "").replace(/^@+/, "").toLowerCase() === h.toLowerCase()); if (t && t.id != null && onViewProfile) onViewProfile(t.id); }, style: { pointerEvents: "auto", flexShrink: 0, maxWidth: "80%", background: "rgba(0,0,0,.55)", color: "#fff", borderRadius: 14, padding: "6px 12px", fontSize: 15, lineHeight: "20px", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", cursor: "pointer" } }, "@" + h))) : null);
-      return React.createElement(React.Fragment, null, artMedia, showThoughtMeta ? React.createElement("div", { className: "pb-post-date", style: { padding: "0 14px 12px", fontSize: 13.5, lineHeight: "19px", color: "var(--muted)", display: "block", whiteSpace: "nowrap", overflow: "hidden" } },
+        artTags.length ? React.createElement("div", { style: { position: "absolute", left: 0, right: 0, bottom: 34, height: 0, zIndex: 6 } }, React.createElement(PostCommonFriends, { post, user, token, followingIds, onViewProfile, left: 16 })) : null,
+        artTags.length && showTagLabels ? React.createElement("div", { "data-tag-labels": "1", className: "no-scrollbar", style: { position: "absolute", left: 14, top: 14, bottom: 124, width: "calc(100% - 28px)", zIndex: 8, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, overflowY: "auto", pointerEvents: "none" } },
+          artTags.map(h => React.createElement("span", { key: h, role: "button", onClick: e => { e.stopPropagation(); setShowTagLabels(false); const t = (_taggedList || []).find(x => x && String(x.handle || x.username || "").replace(/^@+/, "").toLowerCase() === h.toLowerCase()); if (t && t.id != null && onViewProfile) onViewProfile(t.id); }, style: { pointerEvents: "auto", flexShrink: 0, maxWidth: "80%", background: "rgba(0,0,0,.55)", color: "#fff", borderRadius: 14, padding: "6px 12px", fontSize: 15, lineHeight: "20px", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", cursor: "pointer" } }, "@" + h))) : null,
+        showThoughtMeta || (hasMore && onOpenPost) ? React.createElement("div", { "data-art-footer": "1", onClick: e => e.stopPropagation(), style: { position: "absolute", left: 14, right: 14, bottom: 12, zIndex: 7, display: "flex", alignItems: "center", gap: 12, fontSize: 13, lineHeight: "20px", color: "#fff", whiteSpace: "nowrap", textShadow: "0 1px 3px rgba(0,0,0,.45)" } },
+          showThoughtMeta ? React.createElement("span", { style: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" } }, pbExactTime(post.edited_at || post.created_at) || pbRelAgo(post.edited_at || post.created_at)) : null,
+          showThoughtMeta ? React.createElement("span", { onClick: onThoughtTranslate, role: "button", style: { flexShrink: 0, fontWeight: 700, cursor: "pointer" } }, thTrState === 'loading' ? "Translating\u2026" : (thTrState === 'error' ? "Try again" : (thShowTr ? "See original" : "See translation"))) : null,
+          hasMore && onOpenPost ? React.createElement("span", { role: "button", onClick: () => onOpenPost(post), style: { marginLeft: "auto", flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 3, fontWeight: 700, cursor: "pointer" } },
+            "show more",
+            React.createElement("svg", { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.6, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, React.createElement("path", { d: "M6 9l6 6 6-6" }))) : null) : null);
+      return React.createElement(React.Fragment, null, artMedia, showThoughtMeta && !artBgCss ? React.createElement("div", { className: "pb-post-date", style: { padding: "0 14px 12px", fontSize: 13.5, lineHeight: "19px", color: "var(--muted)", display: "block", whiteSpace: "nowrap", overflow: "hidden" } },
         React.createElement("span", { style: { display: "inline", whiteSpace: "nowrap" } }, pbExactTime(post.edited_at || post.created_at) || pbRelAgo(post.edited_at || post.created_at)),
         React.createElement("span", { onClick: onThoughtTranslate, role: "button", style: { display: "inline", marginLeft: 14, fontWeight: 600, cursor: "pointer", color: "var(--text)", whiteSpace: "nowrap", WebkitTapHighlightColor: "transparent" } }, thTrState === 'loading' ? "Translating\u2026" : (thTrState === 'error' ? "Try again" : (thShowTr ? "See original" : "See translation")))) : null);
     })(),
@@ -22568,7 +22576,7 @@ function BentoPostCard({
 
             )
           : React.createElement(PostMedia,{post,maxHeight:466,borderRadius:0,homeGrid:photoGridHome,homeLeft:photoGridHome?React.createElement(HomeTileCaption,{post,token,onTagInPost}):null,homeMusic:(photoGridHome&&post.music_title&&post.music_preview_url)?(function(ps){return React.createElement(ReelPhotoMusicButton,{post:post,posStyle:ps});}):null,user,onLike,onComment,onSave,onRepost,onShare:countShare,onFollow,followingIds,pendingFollowIds,onViewProfile}),
-    videoCardLayout && !headerOnly && !actionsOnly && Array.isArray(post.tagged_users) && post.tagged_users.length > 0 && (post.video_url || post.photo_url || getPostPhotos(post).length) && React.createElement("button", {
+    videoCardLayout && !headerOnly && !actionsOnly && Array.isArray(post.tagged_users) && post.tagged_users.length > 0 && !!(post.video_url || post.photo_url || getPostPhotos(post).length) && React.createElement("button", {
         type: "button",
         "data-tagged-people-trigger": "1",
         "aria-label": "View tagged people (" + post.tagged_users.length + ")",
@@ -22576,7 +22584,7 @@ function BentoPostCard({
         onClick: e => { e.preventDefault(); e.stopPropagation(); if (photoGridHome) { setShowTagLabels(value => !value); } else { setShowTaggedPeople(value => !value); } },
         style: { position: "absolute", left: (homeVideoKind === "tall" || photoGridHome) ? "calc(54% + 14px)" : 14, bottom: 14, zIndex: 7, width: 30, height: 30, borderRadius: "50%", border: "none", background: "#000", color: "#fff", boxShadow: "0 2px 6px rgba(0,0,0,.3)", display: "flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: "pointer", WebkitTapHighlightColor: "transparent" }
       }, React.createElement("svg", { width: 30, height: 30, viewBox: "0 0 100 100", "aria-hidden": "true", style: { display: "block" } }, React.createElement("circle", { cx: 50, cy: 50, r: 50, fill: "#000" }), React.createElement("g", { transform: "translate(50 50) scale(0.66) translate(-50 -50)" }, React.createElement("path", { d: "M21.2 72C21.2 58 33 52 41 51.5H59C67 52 78.8 58 78.8 72V75Q78.8 81 72.8 81H27.2Q21.2 81 21.2 75Z", fill: "#fff" }), React.createElement("circle", { cx: 50, cy: 35.4, r: 20.5, fill: "#000" }), React.createElement("circle", { cx: 50, cy: 35.4, r: 16.6, fill: "#fff" })))),
-    !(tagAvatarInBar && !(homeVideoKind === "tall" || photoGridHome)) && videoCardLayout && !headerOnly && !actionsOnly && Array.isArray(post.tagged_users) && post.tagged_users.length > 0 && (post.video_url || post.photo_url || getPostPhotos(post).length) && React.createElement(PostCommonFriends, { post, user, token, followingIds, onViewProfile, behindRepost: !!post.repost_of && !(homeVideoKind === "tall" || photoGridHome), left: (homeVideoKind === "tall" || photoGridHome) ? "calc(54% + 14px + 2px)" : (post.repost_of ? 14 : 16) }),
+    !(tagAvatarInBar && !(homeVideoKind === "tall" || photoGridHome)) && videoCardLayout && !headerOnly && !actionsOnly && Array.isArray(post.tagged_users) && post.tagged_users.length > 0 && !!(post.video_url || post.photo_url || getPostPhotos(post).length) && React.createElement(PostCommonFriends, { post, user, token, followingIds, onViewProfile, behindRepost: !!post.repost_of && !(homeVideoKind === "tall" || photoGridHome), left: (homeVideoKind === "tall" || photoGridHome) ? "calc(54% + 14px + 2px)" : (post.repost_of ? 14 : 16) }),
     (showTagLabels && !post.video_url && !post.is_reel && getPostPhotos(post).length > 0 && Array.isArray(post.tagged_users)) ? (() => {
       const own = String(post.user_handle || "").replace(/^@+/, "").toLowerCase();
       const handles = post.tagged_users.map(h => String(h || "").replace(/^@+/, "")).filter(h => h && h.toLowerCase() !== own);
