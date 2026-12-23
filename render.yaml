@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: post-app-frontend
+    runtime: static
+    rootDir: .
+    # Build, then copy only the website files into ./public.
+    # Server code and config stay outside, so nobody can download them.
+    buildCommand: "npm run build && rm -rf public && mkdir public && tar --exclude=./public --exclude=./node_modules --exclude=./.git --exclude='./.env*' --exclude=./server.js --exclude=./render.yaml --exclude='./package*.json' --exclude='*.py' --exclude='*.md' -cf - . | tar -xf - -C public"
+    staticPublishPath: ./public
+    autoDeploy: yes
+    pullRequestPreviewsEnabled: false
+    headers:
+      # "/*" also covers "/" and app routes; a rule for "/index.html" alone does not
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
